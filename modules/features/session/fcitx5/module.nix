@@ -57,7 +57,7 @@ in {
               "Hotkey/DeactivateKeys" = {};
 
               Behavior = {
-                ActiveByDefault = true;
+                ActiveByDefault = false;
                 ShowInputMethodInformation = false;
                 CompactInputMethodInformation = false;
                 OverrideXkbOption = true;
