@@ -1,21 +1,23 @@
 {
   den,
   inputs,
+  lib,
   ...
-}: {
+}: let
+  inherit (builtins) concatStringsSep;
+  inherit (lib) mapAttrsToList;
+in {
   den.aspects.nakama = {
     includes = with den.aspects; [
       workstation
       laptop
-      nvidia
-      nvidia-prime
+      amd
       razer
       # builders
       niri
       nginx
       obs-studio
       cli-proxy-api
-      thermald
       virt-manager
       network-manager.no-wait-online
       # zellij-web
@@ -31,18 +33,22 @@
       ];
 
       boot = {
-        kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
+        kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v4;
 
         loader = {
           grub = {
             efiSupport = true;
             device = "nodev";
+            gfxmodeEfi = "1920x1200,1920x1080,auto";
           };
           efi.canTouchEfiVariables = true;
         };
       };
 
-      zramSwap.enable = true;
+      zramSwap = {
+        enable = true;
+        memoryPercent = 75; # FIXME: Buy more ram
+      };
 
       theme = {
         flavor = "mocha";
@@ -54,10 +60,12 @@
         fstrim.enable = true;
       };
 
-      hardware.nvidia.prime = {
-        nvidiaBusId = "PCI:1:0:0";
-        intelBusId = "PCI:0:2:0";
-      };
+      services.displayManager.noctalia-greeter.settings.output.scales =
+        {
+          "eDP-1" = 1.5;
+        }
+        |> mapAttrsToList (output: scale: "${output}:${toString scale}")
+        |> concatStringsSep ";";
 
       nixpkgs.hostPlatform = "x86_64-linux";
       system.stateVersion = "24.05";

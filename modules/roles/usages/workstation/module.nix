@@ -73,5 +73,9 @@
       helix.languages
       theme.system
     ];
+
+    os = {
+      hardware.enableRedistributableFirmware = true;
+    };
   };
 }

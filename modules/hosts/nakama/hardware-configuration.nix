@@ -7,20 +7,17 @@
   inherit (lib) mkDefault;
 in {
   imports = [
-    "${modulesPath}/installer/scan/not-detected.nix"
+    (modulesPath + "/installer/scan/not-detected.nix")
   ];
-
   boot = {
     initrd = {
-      availableKernelModules = ["xhci_pci" "ahci" "nvme" "usb_storage" "sd_mod"];
+      availableKernelModules = ["nvme" "xhci_pci" "thunderbolt" "sdhci_pci"];
       kernelModules = [];
     };
-    kernelModules = ["kvm-intel"];
+    kernelModules = ["kvm-amd"];
     extraModulePackages = [];
   };
 
-  networking.useDHCP = mkDefault true;
-
   nixpkgs.hostPlatform = mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = mkDefault config.hardware.enableRedistributableFirmware;
 }
