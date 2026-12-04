@@ -45,12 +45,10 @@ in {
           urgent.color = "#${colors.peach}";
         };
       }
-      # FIXME: rio's blur and transparency seems broken
       {
         matches = [
-          {app-id = "rio";}
+          {app-id = "org.wezfurlong.wezterm";}
         ];
-        opacity = 0.9;
         background-effect.blur = true;
       }
       {

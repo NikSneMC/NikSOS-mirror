@@ -54,7 +54,7 @@
       psd
       qbittorrent
       qt
-      rio
+      # rio
       seahorse
       security
       social
@@ -63,6 +63,7 @@
       thunar
       upower
       wayland-session
+      wezterm
       wireshark
       xdg
       xkb

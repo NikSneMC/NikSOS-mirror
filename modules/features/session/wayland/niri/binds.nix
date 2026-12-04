@@ -108,7 +108,7 @@ in {
           };
           "Mod+T" = {
             desc = "Launch terminal";
-            action = spawn "rio";
+            action = spawn "wezterm";
           };
           "Mod+V" = {
             desc = "Open clipboard history";

@@ -4,7 +4,7 @@
       fish
       hosts-file
       nix
-      rio-terminfo
+      # rio-terminfo
       secrets
       theme
     ];

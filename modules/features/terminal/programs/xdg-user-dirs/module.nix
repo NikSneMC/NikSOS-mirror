@@ -76,7 +76,7 @@
       home.packages = [
         # used by `gio open` and xdp-gtk
         (pkgs.writeShellScriptBin "xdg-terminal-exec" ''
-          rio -e "$@"
+          wezterm start "$@"
         '')
         pkgs.xdg-utils
       ];
