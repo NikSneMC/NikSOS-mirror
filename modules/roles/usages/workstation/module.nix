@@ -5,7 +5,7 @@
       backlight
       blockbench
       boot
-      bottles
+      # bottles
       browsers
       catppuccin-tools
       dbus

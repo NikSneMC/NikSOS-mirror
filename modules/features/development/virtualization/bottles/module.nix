@@ -2,7 +2,7 @@
   den.aspects.bottles = {
     os = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
-        bottles
+        (bottles.override {removeWarningPopup = true;})
       ];
     };
   };
