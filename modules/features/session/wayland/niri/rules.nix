@@ -87,6 +87,7 @@ in {
           {app-id = "factorio";}
           {app-id = "mono";}
           {app-id = "Terraria.bin.*";}
+          {app-id = "steam_app_.*";}
         ];
         open-on-workspace = workspace 5;
       }
