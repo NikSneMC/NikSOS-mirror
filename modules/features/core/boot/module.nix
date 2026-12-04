@@ -25,7 +25,7 @@ in {
     in {
       nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
 
-      niksos.caches."cache.xinux.uz" = "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=";
+      niksos.caches."cache.lantian.pub/lantian" = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
 
       boot = {
         initrd.supportedFilesystems = ["fat32" "ext4" "btrfs" "ntfs"];

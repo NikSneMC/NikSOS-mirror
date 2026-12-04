@@ -84,7 +84,6 @@
     fixFileExtensions.enable = true;
     fixImagesQuality.enable = true;
     fixSpotifyEmbeds.enable = true;
-    fixYoutubeEmbeds.enable = true;
     forceOwnerCrown.enable = true;
     friendCodes.enable = true;
     friendInvites.enable = true;
@@ -165,7 +164,6 @@
     webKeybinds.enable = true;
     webScreenShareFixes.enable = true;
     whoReacted.enable = true;
-    youtubeAdblock.enable = true;
     zipPreview.enable = true;
   };
 }
