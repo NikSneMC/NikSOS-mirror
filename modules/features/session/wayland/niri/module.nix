@@ -58,10 +58,6 @@
     homeManager = {
       imports = [
         ./home.nix
-        ./binds.nix
-        ./input.nix
-        ./layout.nix
-        ./rules.nix
       ];
     };
   };

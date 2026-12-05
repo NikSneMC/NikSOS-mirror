@@ -9,6 +9,7 @@
   programs.niri.settings = {
     includes = [
       "monitor.kdl"
+      "playground.kdl"
     ];
 
     environment = {
