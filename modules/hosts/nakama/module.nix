@@ -13,6 +13,7 @@ in {
       laptop
       amd
       fuerteboote
+      hibernation
       razer
       # builders
       niri

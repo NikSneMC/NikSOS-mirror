@@ -113,6 +113,16 @@
           inherit countdown_seconds;
         }
         {
+          action = "command";
+          command = "systemctl hibernate";
+          enabled = true;
+          glyph = "hibernate";
+          label = "Hibernate";
+          shortcut = "h";
+          variant = "default";
+          inherit countdown_seconds;
+        }
+        {
           action = "reboot";
           command = "";
           enabled = true;

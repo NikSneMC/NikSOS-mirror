@@ -36,7 +36,10 @@ in {
               }
             ];
             mountpoint = "/";
-            # swap.swapfile.size = "32G";
+            swap.swapfile = {
+              size = "32G";
+              priority = 0;
+            };
           };
         };
       };
