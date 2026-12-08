@@ -12,6 +12,7 @@ in {
       workstation
       laptop
       amd
+      fuerteboote
       razer
       # builders
       niri
@@ -41,7 +42,10 @@ in {
             device = "nodev";
             gfxmodeEfi = "1920x1200,1920x1080,auto";
           };
-          efi.canTouchEfiVariables = true;
+          efi = {
+            canTouchEfiVariables = true;
+            efiSysMountPoint = "/boot";
+          };
         };
       };
 

@@ -43,6 +43,10 @@
       url = "github:numtide/flake-utils";
       inputs.systems.follows = "systems";
     };
+    fuerteboote = {
+      url = "github:hugoallaine/fuerteboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     git-helper = {
       url = "github:NiKSneMC/git-helper";
       inputs = {
