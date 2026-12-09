@@ -76,6 +76,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
+    luciole.url = "github:noctalia-dev/luciole";
     master.url = "github:NixOS/nixpkgs/master";
     naersk = {
       url = "github:nix-community/naersk";

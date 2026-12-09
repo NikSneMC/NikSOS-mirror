@@ -60,7 +60,7 @@
       social
       t3code
       terminal
-      thunar
+      luciole
       upower
       wayland-session
       wezterm

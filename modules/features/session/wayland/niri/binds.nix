@@ -92,7 +92,7 @@ in {
           };
           "Mod+E" = {
             desc = "Launch file manager";
-            action = spawn "thunar";
+            action = spawn "luciole";
           };
           "Mod+I" = {
             desc = "Open noctalia settings";
