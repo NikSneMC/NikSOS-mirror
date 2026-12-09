@@ -2,11 +2,13 @@
   den.aspects.workstation = {
     includes = with den.aspects; [
       accounts
+      amberol.asPrimary
       backlight
       blockbench
       boot
       # bottles
       catppuccin-tools
+      celluloid.asPrimary
       dbus
       dconf
       ddcutil
@@ -35,9 +37,12 @@
       kubernetes
       locale
       location
+      loupe.asPrimary
       media
       mimeapps
       mission-center
+      mpv.asSecondary
+      mpv.audio.asSecondary
       numix-icon-theme
       networking
       nix-registry
@@ -64,6 +69,7 @@
       terminal
       terminal-core
       luciole.asPrimary
+      luciole.archive.asPrimary
       upower
       wayland-session
       wezterm.asPrimary

@@ -2,7 +2,12 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  metadata = {
+    launchCommand = ["luciole"];
+    desktopId = "dev.noctalia.luciole.desktop";
+  };
+in {
   flake-file.inputs = {
     luciole.url = "github:noctalia-dev/luciole";
   };
@@ -11,6 +16,11 @@
     includes = with den.aspects; [
       gvfs
     ];
+
+    provides.archive = den.lib.niksos.archiveHandler.providerAt ["luciole" "archive"] "luciole" {
+      includes = [den.aspects.luciole];
+      homeManager.niksos.archiveHandler.providers.luciole = metadata;
+    };
 
     provides.asPrimary = {
       homeManager = {
@@ -39,10 +49,7 @@
     }: {
       imports = [inputs.luciole.homeModules.default];
 
-      niksos.fileManager.providers.luciole = {
-        launchCommand = ["luciole"];
-        desktopId = "dev.noctalia.luciole.desktop";
-      };
+      niksos.fileManager.providers.luciole = metadata;
 
       programs.luciole = {
         enable = true;

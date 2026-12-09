@@ -1,10 +1,21 @@
 {
   den,
   inputs,
+  lib,
   ...
 }: let
+  inherit (lib) genAttrs;
+
   launchCommand = ["zen-beta"];
   desktopId = "zen-beta.desktop";
+  mimeAdapter = purpose: capability: mimeTypes:
+    den.lib.niksos.${capability}.providerAt ["zen" purpose] "zen" {
+      includes = [den.aspects.zen];
+      homeManager = {
+        niksos.${capability}.providers.zen = {inherit launchCommand desktopId mimeTypes;};
+        xdg.mimeApps.associations.added = genAttrs mimeTypes (_: [desktopId]);
+      };
+    };
 in {
   flake-file.inputs = {
     zen-browser = {
@@ -17,12 +28,11 @@ in {
   };
 
   den.aspects.zen = den.lib.niksos.browser.provider "zen" {
-    provides.pdf = den.lib.niksos.pdfViewer.providerAt ["zen" "pdf"] "zen" {
-      includes = [den.aspects.zen];
-      homeManager = {
-        niksos.pdfViewer.providers.zen = {inherit launchCommand desktopId;};
-        xdg.mimeApps.associations.added."application/pdf" = [desktopId];
-      };
+    provides = {
+      audio = mimeAdapter "audio" "audioPlayer" ["audio/flac" "audio/mpeg" "audio/vnd.wave"];
+      image = mimeAdapter "image" "imageViewer" ["image/gif" "image/jpeg" "image/png" "image/svg+xml"];
+      pdf = mimeAdapter "pdf" "pdfViewer" ["application/pdf"];
+      video = mimeAdapter "video" "videoPlayer" ["video/mp4" "video/webm"];
     };
 
     homeManager = {
