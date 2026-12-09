@@ -6,17 +6,15 @@
   inherit (builtins) elem filter;
   inherit (lib) filterAttrs genAttrs mkOption unique;
   inherit (lib.types) listOf nonEmptyStr;
-  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability;
+  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability rankedProviders;
 in {
-  den.lib.niksos.mkMimeDefaults = mimeTypes: {
-    providers,
-    providerOrder,
-    ...
-  }:
+  den.lib.niksos.mkMimeDefaults = mimeTypes: capability: let
+    ranked = rankedProviders capability;
+  in
     genAttrs mimeTypes (mimeType:
-      providerOrder
-      |> filter (name: elem mimeType (providers.${name}.mimeTypes or mimeTypes))
-      |> map (name: providers.${name}.desktopId)
+      ranked
+      |> filter (provider: (provider.desktopId or null) != null && elem mimeType (provider.mimeTypes or mimeTypes))
+      |> map (provider: provider.desktopId)
       |> unique)
     |> filterAttrs (_: desktopIds: desktopIds != []);
 

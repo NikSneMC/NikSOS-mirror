@@ -6,7 +6,7 @@
       niksos.discordClient.providers.vesktop = {
         launchCommand = ["vesktop"];
         appId = "vesktop";
-        uriDesktopId = "vesktop.desktop";
+        desktopId = "vesktop.desktop";
       };
 
       programs.nixcord.vesktop.enable = true;

@@ -27,6 +27,7 @@
       gnome-settings-daemon
       graphics
       gtk
+      gtk-file-chooser.asSecondary
       gvfs
       helium.asSecondary
       helix.asPrimary
@@ -70,6 +71,7 @@
       terminal-core
       luciole.asPrimary
       luciole.archive.asPrimary
+      luciole.fileChooser.asPrimary
       upower
       wayland-session
       wezterm.asPrimary
@@ -86,6 +88,8 @@
       helix.languages
       theme.system
     ];
+
+    homeManager.xdg.portal.config.common.default = ["gtk"];
 
     os = {
       hardware.enableRedistributableFirmware = true;

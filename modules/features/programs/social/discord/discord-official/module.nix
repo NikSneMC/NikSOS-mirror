@@ -6,7 +6,7 @@
       niksos.discordClient.providers.discord = {
         launchCommand = ["discord"];
         appId = "discord";
-        uriDesktopId = "discord.desktop";
+        desktopId = "discord.desktop";
       };
 
       programs.nixcord.discord = {

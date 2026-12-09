@@ -5,10 +5,11 @@
   name,
   baseAspect,
   metadata,
+  launchable ? true,
   roles ? ["primary"],
 }: let
   inherit (builtins) attrNames groupBy length removeAttrs;
-  inherit (lib) attrByPath concatStringsSep filterAttrs findFirst genAttrs genAttrs' literalExpression mkMerge mkOption nameValuePair sortOn types;
+  inherit (lib) attrByPath concatStringsSep filterAttrs findFirst genAttrs genAttrs' literalExpression mkMerge mkOption nameValuePair optionalAttrs sortOn types;
   inherit (lib.strings) escapeShellArgs toSentenceCase;
 
   roleRanks = {
@@ -26,6 +27,8 @@
           default = 0;
           description = "Selection rank for this purpose. One is highest; zero leaves the provider unranked.";
         };
+      }
+      // optionalAttrs launchable {
         launchCommand = mkOption {
           type = types.nonEmptyListOf types.nonEmptyStr;
           description = "Executable followed by the arguments used to launch the program.";

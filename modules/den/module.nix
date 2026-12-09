@@ -7,7 +7,15 @@
   inherit (builtins) mapAttrs;
   inherit (lib) optionalAttrs;
 in {
-  den.lib.niksos.mkProgramCapability = import ./program-capability.nix {inherit den lib;};
+  den.lib.niksos = {
+    mkProgramCapability = import ./program-capability.nix {inherit den lib;};
+    rankedProviders = {
+      providers,
+      providerOrder,
+      ...
+    }:
+      providerOrder |> map (name: providers.${name});
+  };
 
   den.hosts =
     import ./hosts.nix

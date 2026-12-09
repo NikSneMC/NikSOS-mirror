@@ -22,22 +22,12 @@ in {
       homeManager.niksos.archiveHandler.providers.luciole = metadata;
     };
 
-    provides.asPrimary = {
-      homeManager = {
-        inputs',
-        pkgs,
-        ...
-      }: {
-        xdg.portal = {
-          enable = true;
-          extraPortals = [
-            inputs'.luciole.packages.default
-            pkgs.xdg-desktop-portal-gtk
-          ];
-          config.common = {
-            default = ["gtk"];
-            "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
-          };
+    provides.fileChooser = den.lib.niksos.fileChooserPortal.providerAt ["luciole" "fileChooser"] "luciole" {
+      includes = [den.aspects.luciole];
+      homeManager = {inputs', ...}: {
+        niksos.fileChooserPortal.providers.luciole = {
+          portalId = "luciole";
+          package = inputs'.luciole.packages.default;
         };
       };
     };

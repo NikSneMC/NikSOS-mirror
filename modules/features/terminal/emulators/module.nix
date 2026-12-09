@@ -3,13 +3,14 @@
   lib,
   ...
 }: let
-  inherit (lib) mkOption types;
-  inherit (den.lib) niksos;
+  inherit (lib) head mkOption optionalAttrs types unique;
+  inherit (den.lib.niksos) mkProgramCapability rankedProviders;
 in {
   den = {
-    lib.niksos.terminalEmulator = niksos.mkProgramCapability {
+    lib.niksos.terminalEmulator = mkProgramCapability {
       name = "terminalEmulator";
       baseAspect = "terminal-emulator";
+      roles = ["primary" "secondary"];
       metadata = {
         desktopId = mkOption {
           type = types.nonEmptyStr;
@@ -24,16 +25,20 @@ in {
 
     aspects.terminal-emulator = {
       homeManager = {config, ...}: let
-        inherit (config.niksos.terminalEmulator) primary;
+        ranked = rankedProviders config.niksos.terminalEmulator;
       in {
-        options = niksos.terminalEmulator.options config;
+        options = den.lib.niksos.terminalEmulator.options config;
 
         config = {
-          home.sessionVariables.TERMINAL = primary.escapedLaunchCommand;
+          home.sessionVariables = optionalAttrs (ranked != []) {
+            TERMINAL = (head ranked).escapedLaunchCommand;
+          };
 
           xdg.terminal-exec = {
             enable = true;
-            settings.default = [primary.desktopId];
+            settings = optionalAttrs (ranked != []) {
+              default = ranked |> map (provider: provider.desktopId) |> unique;
+            };
           };
         };
       };

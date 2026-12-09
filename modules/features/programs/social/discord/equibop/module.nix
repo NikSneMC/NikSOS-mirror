@@ -1,7 +1,5 @@
 {den, ...}: {
   den.aspects.equibop = den.lib.niksos.discordClient.provider "equibop" {
-    provides.asPrimary.homeManager.programs.nixcord.equibop.settings.arRPC = true;
-
     homeManager = {
       config,
       lib,
@@ -24,7 +22,7 @@
         settings = {
           tray = true;
           minimizeToTray = true;
-          arRPC = mkDefault false;
+          arRPC = mkDefault (config.niksos.discordClient.providers.equibop.priority == 1);
           staticTitle = true;
           trayMainOverride = false;
           splashColor = "#${colors.text}";

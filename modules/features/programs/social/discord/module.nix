@@ -4,9 +4,9 @@
   lib,
   ...
 }: let
-  inherit (lib) mkDefault mkOption optionalAttrs;
+  inherit (lib) mkDefault mkOption;
   inherit (lib.types) nonEmptyStr nullOr;
-  inherit (den.lib.niksos) mkProgramCapability;
+  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability;
 in {
   flake-file.inputs = {
     nixcord = {
@@ -31,7 +31,7 @@ in {
           type = nonEmptyStr;
           description = "Wayland application ID of the client's windows.";
         };
-        uriDesktopId = mkOption {
+        desktopId = mkOption {
           type = nullOr nonEmptyStr;
           default = null;
           description = "Desktop entry ID that advertises the discord URL scheme.";
@@ -41,7 +41,6 @@ in {
 
     aspects.discord-client = {
       homeManager = {config, ...}: let
-        inherit (config.niksos.discordClient.primary) uriDesktopId;
         inherit (config.theme) flavor accent;
         themes = [
           "https://catppuccin.github.io/discord/dist/catppuccin-${flavor}-${accent}.theme.css"
@@ -55,9 +54,7 @@ in {
         config = {
           xdg.mimeApps = {
             enable = true;
-            defaultApplications = optionalAttrs (uriDesktopId != null) {
-              "x-scheme-handler/discord" = [uriDesktopId];
-            };
+            defaultApplications = config.niksos.discordClient |> mkMimeDefaults ["x-scheme-handler/discord"];
           };
 
           programs.nixcord = {

@@ -3,14 +3,15 @@
   lib,
   ...
 }: let
-  inherit (lib) mkOption;
+  inherit (lib) head mkOption optionalAttrs;
   inherit (lib.types) nonEmptyStr nullOr;
-  inherit (den.lib.niksos) mkProgramCapability;
+  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability rankedProviders;
 in {
   den = {
     lib.niksos.editor = mkProgramCapability {
       name = "editor";
       baseAspect = "editor";
+      roles = ["primary" "secondary"];
       metadata = {
         desktopId = mkOption {
           type = nullOr nonEmptyStr;
@@ -21,23 +22,20 @@ in {
     };
 
     aspects.editor = {
-      homeManager = {
-        config,
-        lib,
-        ...
-      }: let
-        inherit (lib) optionalAttrs;
-        inherit (config.niksos.editor.primary) escapedLaunchCommand desktopId;
+      homeManager = {config, ...}: let
+        inherit (config.niksos) editor;
+        ranked = rankedProviders editor;
       in {
         options = den.lib.niksos.editor.options config;
 
         config = {
-          home.sessionVariables = {
-            EDITOR = escapedLaunchCommand;
-            VISUAL = escapedLaunchCommand;
+          home.sessionVariables = optionalAttrs (ranked != []) {
+            EDITOR = (head ranked).escapedLaunchCommand;
+            VISUAL = (head ranked).escapedLaunchCommand;
           };
-          xdg.mimeApps.defaultApplications = optionalAttrs (desktopId != null) {
-            "text/plain" = [desktopId];
+          xdg.mimeApps = {
+            enable = true;
+            defaultApplications = editor |> mkMimeDefaults ["text/plain"];
           };
         };
       };
