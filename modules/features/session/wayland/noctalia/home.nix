@@ -142,7 +142,7 @@
         position = "top_right";
         border = true;
         border_width = 1.0;
-        border_color = "outline";
+        border_color = "outline_variant";
         scale = 1;
         show_actions = true;
         show_app_name = true;
@@ -172,7 +172,7 @@
         hide_delay_ms = 100;
         border = true;
         border_width = 1.0;
-        border_color = "outline";
+        border_color = "outline_variant";
         background_opacity = 0.97;
         offset_x = 20;
         offset_y = 8;

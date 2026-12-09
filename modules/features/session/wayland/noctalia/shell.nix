@@ -4,7 +4,6 @@
       enabled = true;
       speed = 1;
     };
-    app_icon_colorize = false;
     avatar_path = "/var/lib/AccountsService/icons/${config.home.username}";
     button_borders = true;
     card_borders = true;
@@ -32,7 +31,7 @@
     offline_mode = false;
     panel = {
       borders = true;
-      border_color = "outline";
+      border_color = "outline_variant";
       border_width = 1;
       clipboard_placement = "floating";
       clipboard_position = "center";
@@ -64,8 +63,6 @@
     screen_time_enabled = true;
     screenshot = {
       annotate = true;
-      close_on_copy = true;
-      close_on_save = true;
       confirm_region = true;
       copy_to_clipboard = true;
       directory = config.xdg.userDirs.extraConfig.SCREENSHOTS;

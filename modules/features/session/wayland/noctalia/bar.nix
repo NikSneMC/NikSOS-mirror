@@ -8,10 +8,10 @@
       workspaces = {
         type = "workspaces";
         label_source = "name";
-        empty_color = "surface_variant";
+        empty_color = "surface_container";
         hide_when_empty = true;
         labels_only_when_occupied = true;
-        occupied_color = "outline";
+        occupied_color = "outline_variant";
       };
       anilist = {
         type = "cleboost/anilist:tracker";
@@ -133,7 +133,7 @@
         capsule_group = [
           {
             enabled = true;
-            fill = "surface_variant";
+            fill = "surface_container";
             id = "datetime";
             members = [
               "clock"
