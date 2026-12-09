@@ -3,7 +3,6 @@
     includes = with den.aspects; [
       ayugram
       chatterino
-      discord
       matrix
       thunderbird
     ];

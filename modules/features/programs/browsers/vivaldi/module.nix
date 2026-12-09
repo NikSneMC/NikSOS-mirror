@@ -1,6 +1,12 @@
-{
-  den.aspects.vivaldi = {
+{den, ...}: {
+  den.aspects.vivaldi = den.lib.niksos.browser.provider "vivaldi" {
     homeManager = {pkgs, ...}: {
+      niksos.browser.providers.vivaldi = {
+        launchCommand = ["vivaldi"];
+        desktopId = "vivaldi-stable.desktop";
+        appId = "vivaldi-stable";
+      };
+
       programs.vivaldi = {
         enable = true;
         package = pkgs.vivaldi.override {

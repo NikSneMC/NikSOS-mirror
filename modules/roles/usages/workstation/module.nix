@@ -6,13 +6,14 @@
       blockbench
       boot
       # bottles
-      browsers
       catppuccin-tools
       dbus
       dconf
       ddcutil
       development
+      discord.asSecondary
       docker
+      equibop.asPrimary
       fcitx5
       ffmpeg
       file-roller
@@ -25,6 +26,8 @@
       graphics
       gtk
       gvfs
+      helium.asSecondary
+      helix.asPrimary
       java
       jetbrains
       kanata
@@ -54,21 +57,23 @@
       psd
       qbittorrent
       qt
-      # rio
       seahorse
       security
       social
       t3code
       terminal
-      luciole
+      terminal-core
+      luciole.asPrimary
       upower
       wayland-session
-      wezterm
+      wezterm.asPrimary
       wireshark
       xdg
       xkb
       zed
+      zen.asPrimary
       udiskie
+
       ani-cli.noctalia-menu
       helix.discord-rpc
       helix.languages

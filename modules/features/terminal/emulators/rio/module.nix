@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     rio = {
       # url = "github:raphamorim/rio"; # FIXME: https://github.com/raphamorim/rio/pull/2091
@@ -23,19 +27,23 @@
       };
     };
 
-    rio = {
+    rio = den.lib.niksos.terminalEmulator.provider "rio" {
+      includes = [den.aspects.editor];
+
       homeManager = {
         config,
         inputs',
         lib,
         ...
       }: let
-        inherit (lib) mkForce getExe';
+        inherit (builtins) tail;
+        inherit (lib) getExe' head mkForce;
+        inherit (config.niksos.editor) primary;
       in {
-        home = {
-          sessionVariables.TERMINAL = "rio";
-
-          file.".config/xdg-terminals.list".text = "rio.desktop\n";
+        niksos.terminalEmulator.providers.rio = {
+          launchCommand = [(getExe' config.programs.rio.package "rio")];
+          desktopId = "rio.desktop";
+          appId = "Rio";
         };
 
         programs.rio = {
@@ -66,7 +74,10 @@
               ];
             };
             copy-on-select = true;
-            editor.program = getExe' config.programs.helix.package "hx";
+            editor = {
+              program = head primary.launchCommand;
+              args = tail primary.launchCommand;
+            };
             navigation = {
               mode = "Tab";
               use-split = false;

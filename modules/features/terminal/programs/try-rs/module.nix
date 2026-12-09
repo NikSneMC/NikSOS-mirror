@@ -24,7 +24,6 @@
 
       xdg.configFile."try-rs/config.toml".source = tomlFormat.generate "try-rs-config" {
         tries_path = "~/Projects/probe";
-        editor = "hx";
       };
     };
   };

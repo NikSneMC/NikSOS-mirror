@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     nhx.url = "github:Ra77a3l3-jar/nhx";
 
@@ -14,7 +18,7 @@
     };
   };
 
-  den.aspects.helix = {
+  den.aspects.helix = den.lib.niksos.editor.provider "helix" {
     homeManager = {pkgs, ...}: {
       imports = [
         inputs.nhx.homeManagerModules.nhx
@@ -25,11 +29,14 @@
         ./options.nix
       ];
 
+      niksos.editor.providers.helix = {
+        launchCommand = ["hx"];
+        desktopId = "Helix.desktop";
+      };
+
       programs.helix = {
         enable = true;
         package = pkgs.steelix;
-
-        defaultEditor = true;
 
         settings.editor = {
           line-number = "relative";

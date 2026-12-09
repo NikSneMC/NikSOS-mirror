@@ -37,7 +37,6 @@
     ./shikiCodeblocks.nix
     ./silentMessageToggle.nix
     ./songLink.nix
-    ./sortFriendRequests.nix
     ./splitLargeMessages.nix
     ./spotifyCrack.nix
     ./timezones.nix
@@ -140,7 +139,6 @@
     showMeYourName.enable = true;
     showTimeoutDuration.enable = true;
     silentTyping.enable = true;
-    spotifyControls.enable = true;
     spotifyShareCommands.enable = true;
     startupTimings.enable = true;
     stickerPaste.enable = true;

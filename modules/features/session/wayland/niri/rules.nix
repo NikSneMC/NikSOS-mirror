@@ -1,7 +1,17 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
+  inherit (lib) mapAttrsToList escapeRegex;
+
   inherit (config.theme) colors;
 
   workspace = id: config.programs.niri.settings.workspaces.${toString id}.name;
+  appID = {appId, ...}: {
+    app-id = "(?i)^${escapeRegex appId}$";
+  };
+  appIDs = mapAttrsToList (_: appID);
 in {
   programs.niri.settings = {
     window-rules = [
@@ -47,12 +57,6 @@ in {
       }
       {
         matches = [
-          {app-id = "org.wezfurlong.wezterm";}
-        ];
-        background-effect.blur = true;
-      }
-      {
-        matches = [
           {app-id = "dev.zed.*";}
           {app-id = "jetbrains-.*";}
           {app-id = "t3code";}
@@ -61,20 +65,19 @@ in {
       }
       {
         matches = [
-          {app-id = "zen";}
+          (appID config.niksos.browser.primary)
           {app-id = "spotify";}
         ];
         open-on-workspace = workspace 2;
       }
       {
-        matches = [
-          {app-id = "equibop";}
-          {app-id = "vesktop";}
-          {app-id = "discord";}
-          {app-id = "com.ayugram.desktop";}
-          {app-id = "thunderbird";}
-          {app-id = "Element";}
-        ];
+        matches =
+          (appIDs config.niksos.discordClient.providers)
+          ++ [
+            {app-id = "com.ayugram.desktop";}
+            {app-id = "thunderbird";}
+            {app-id = "Element";}
+          ];
         open-on-workspace = workspace 4;
         block-out-from = "screen-capture";
       }
@@ -130,6 +133,10 @@ in {
           {app-id = "org.kde.kdeconnect.*";}
         ];
         block-out-from = "screen-capture";
+      }
+      {
+        matches = appIDs config.niksos.terminalEmulator.providers;
+        background-effect.blur = true;
       }
     ];
 

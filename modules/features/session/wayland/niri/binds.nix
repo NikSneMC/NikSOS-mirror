@@ -8,10 +8,16 @@ in {
   programs.niri.settings = with config.lib.niri.actions; {
     binds = let
       fish = spawn "fish" "-c";
+
       noctalia = spawn "noctalia" "msg";
       noctalia-panel = noctalia "panel-toggle";
       noctalia-launcher = noctalia-panel "launcher";
       noctalia-control = noctalia-panel "control-center";
+
+      niksosProgram = providerKind: providerName:
+        spawn config.niksos.${providerName}.${providerKind}.launchCommand;
+      primary = niksosProgram "primary";
+      secondary = niksosProgram "secondary";
     in
       mkBinds true (
         (mkWorkspacesBinds config)
@@ -84,15 +90,15 @@ in {
           };
           "Mod+B" = {
             desc = "Launch primary browser";
-            action = spawn "zen-beta";
+            action = primary "browser";
           };
           "Mod+D" = {
-            desc = "Launch Discord";
-            action = spawn "equibop";
+            desc = "Launch primary Discord client";
+            action = primary "discordClient";
           };
           "Mod+E" = {
             desc = "Launch file manager";
-            action = spawn "luciole";
+            action = primary "fileManager";
           };
           "Mod+I" = {
             desc = "Open noctalia settings";
@@ -108,7 +114,7 @@ in {
           };
           "Mod+T" = {
             desc = "Launch terminal";
-            action = spawn "wezterm";
+            action = spawn "xdg-terminal-exec";
           };
           "Mod+V" = {
             desc = "Open clipboard history";
@@ -137,11 +143,15 @@ in {
           };
           "Mod+Shift+B" = {
             desc = "Launch secondary browser";
-            action = spawn "helium";
+            action = secondary "browser";
           };
           "Mod+Shift+C" = {
             desc = "Launch color picker";
             action = spawn "hyprpicker" "--autocopy" "--notify" "--lowercase-hex";
+          };
+          "Mod+Shift+D" = {
+            desc = "Launch secondary Discord client";
+            action = secondary "discordClient";
           };
           "Mod+Shift+G" = {
             desc = "Lock session";

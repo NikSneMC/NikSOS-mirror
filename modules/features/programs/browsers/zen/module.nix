@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -9,7 +13,7 @@
     };
   };
 
-  den.aspects.zen = {
+  den.aspects.zen = den.lib.niksos.browser.provider "zen" {
     homeManager = {
       assets,
       config,
@@ -17,6 +21,12 @@
       ...
     }: {
       imports = [inputs.zen-browser.homeModules.beta];
+
+      niksos.browser.providers.zen = {
+        launchCommand = ["zen-beta"];
+        desktopId = "zen-beta.desktop";
+        appId = "zen-beta";
+      };
 
       programs.zen-browser = let
         languagePacks = [
@@ -84,8 +94,6 @@
             Locked = true;
           };
         };
-
-        setAsDefaultBrowser = true;
       };
     };
   };

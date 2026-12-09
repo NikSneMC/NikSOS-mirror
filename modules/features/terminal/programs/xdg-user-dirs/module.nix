@@ -7,11 +7,9 @@
     }: let
       inherit (builtins) listToAttrs mapAttrs;
 
-      browser = ["zen"];
       imageViewer = ["org.gnome.Loupe"];
       videoPlayer = ["io.github.celluloid_player.Celluloid"];
       audioPlayer = ["io.bassi.Amberol"];
-      fileManager = ["thunar"];
 
       xdgAssociations = type: program: list:
         list
@@ -24,35 +22,12 @@
       image = xdgAssociations "image" imageViewer ["png" "svg" "jpeg" "gif"];
       video = xdgAssociations "video" videoPlayer ["mp4" "avi" "mkv"];
       audio = xdgAssociations "audio" audioPlayer ["mp3" "flac" "wav" "aac"];
-      browserTypes =
-        (xdgAssociations "application" browser [
-          "json"
-          "x-extension-htm"
-          "x-extension-html"
-          "x-extension-shtml"
-          "x-extension-xht"
-          "x-extension-xhtml"
-        ])
-        // (xdgAssociations "x-scheme-handler" browser [
-          "about"
-          "ftp"
-          "http"
-          "https"
-          "unknown"
-        ]);
-
       associations = mapAttrs (_: v: (map (e: "${e}.desktop") v)) ({
           "application/pdf" = ["org.pwmt.zathura-pdf-mupdf"];
-          "text/html" = browser;
-          "text/plain" = ["hx"];
-          "x-scheme-handler/chrome" = browser;
-          "inode/directory" = fileManager;
-          "x-scheme-handler/trash" = fileManager;
         }
         // image
         // video
-        // audio
-        // browserTypes);
+        // audio);
     in {
       xdg = {
         enable = true;
@@ -73,13 +48,7 @@
         };
       };
 
-      home.packages = [
-        # used by `gio open` and xdp-gtk
-        (pkgs.writeShellScriptBin "xdg-terminal-exec" ''
-          wezterm start "$@"
-        '')
-        pkgs.xdg-utils
-      ];
+      home.packages = [pkgs.xdg-utils];
     };
   };
 }

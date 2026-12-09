@@ -7,18 +7,42 @@
     luciole.url = "github:noctalia-dev/luciole";
   };
 
-  den.aspects.luciole = {
+  den.aspects.luciole = den.lib.niksos.fileManager.provider "luciole" {
     includes = with den.aspects; [
       gvfs
     ];
 
+    provides.asPrimary = {
+      homeManager = {
+        inputs',
+        pkgs,
+        ...
+      }: {
+        xdg.portal = {
+          enable = true;
+          extraPortals = [
+            inputs'.luciole.packages.default
+            pkgs.xdg-desktop-portal-gtk
+          ];
+          config.common = {
+            default = ["gtk"];
+            "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+          };
+        };
+      };
+    };
+
     homeManager = {
       config,
-      inputs',
       pkgs,
       ...
     }: {
       imports = [inputs.luciole.homeModules.default];
+
+      niksos.fileManager.providers.luciole = {
+        launchCommand = ["luciole"];
+        desktopId = "dev.noctalia.luciole.desktop";
+      };
 
       programs.luciole = {
         enable = true;
@@ -39,18 +63,6 @@
       };
 
       xdg = {
-        portal = {
-          enable = true;
-          extraPortals = [
-            inputs'.luciole.packages.default
-            pkgs.xdg-desktop-portal-gtk
-          ];
-          config.common = {
-            default = ["gtk"];
-            "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
-          };
-        };
-
         configFile."luciole/colors.toml".source = let
           inherit (config.theme) colors;
           tomlFormat = pkgs.formats.toml {};

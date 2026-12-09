@@ -1,15 +1,25 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     helium-browser = {
       url = "github:cjavad/nixpille-helium";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  den.aspects.helium = {
+  den.aspects.helium = den.lib.niksos.browser.provider "helium" {
     homeManager = {config, ...}: let
       inherit (builtins) attrValues;
     in {
       imports = [inputs.helium-browser.homeModules.default];
+
+      niksos.browser.providers.helium = {
+        launchCommand = ["helium"];
+        desktopId = "helium.desktop";
+        appId = "helium";
+      };
 
       programs.helium = {
         enable = true;

@@ -1,4 +1,5 @@
 {
+  den,
   inputs,
   lib,
   ...
@@ -6,6 +7,8 @@
   inherit (builtins) mapAttrs;
   inherit (lib) optionalAttrs;
 in {
+  den.lib.niksos.mkProgramCapability = import ./program-capability.nix {inherit den lib;};
+
   den.hosts =
     import ./hosts.nix
     |> mapAttrs (

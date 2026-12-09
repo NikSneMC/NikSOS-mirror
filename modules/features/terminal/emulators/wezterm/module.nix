@@ -1,6 +1,10 @@
-{
-  den.aspects.wezterm = {
-    homeManager = {config, ...}: let
+{den, ...}: {
+  den.aspects.wezterm = den.lib.niksos.terminalEmulator.provider "wezterm" {
+    homeManager = {
+      config,
+      lib,
+      ...
+    }: let
       font = "JetBrainsMono Nerd Font Mono";
 
       mkTabColorFg = bg: fg:
@@ -13,6 +17,12 @@
       '';
       mkTabColor = bg: mkTabColorFg bg "text";
     in {
+      niksos.terminalEmulator.providers.wezterm = {
+        launchCommand = [(lib.getExe' config.programs.wezterm.package "wezterm")];
+        desktopId = "org.wezfurlong.wezterm.desktop";
+        appId = "org.wezfurlong.wezterm";
+      };
+
       programs.wezterm = {
         enable = true;
 
