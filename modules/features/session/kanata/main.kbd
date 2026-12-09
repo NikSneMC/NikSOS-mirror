@@ -17,7 +17,6 @@
 )
 
 (defalias
-  a (t! home-row-mod a lsft)
   s (t! home-row-mod s lalt)
   d (t! home-row-mod d lmet)
   f (t! home-row-mod f lctl)
@@ -30,7 +29,7 @@
 (deflayer mods
   _    _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _
-  @cps @a   @s   @d   @f   _    _    @j   @k   @l   @;   _    _
+  @cps _    @s   @d   @f   _    _    @j   @k   @l   @;   _    _
   _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _              @spc           _    _    _    _
 )
@@ -66,9 +65,4 @@
   sym (layer-toggle symbols)
   spc (tap-hold-release $tap-time $hold-time spc @sym)
   cps (tap-hold-release $tap-time $hold-time caps @lay)
-)
-
-(defchordsv2
-  (a s) lsft $chord-time all-released ()
-  (; l) rsft $chord-time all-released ()
 )
