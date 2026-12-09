@@ -18,6 +18,9 @@
         inputs.nixcord.homeModules.nixcord
         ./plugins
       ];
+
+      home.file."${config.xdg.configHome}/equibop/settings.json".force = true;
+
       programs.nixcord = {
         enable = true;
 
