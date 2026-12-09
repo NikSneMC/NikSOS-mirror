@@ -29,7 +29,7 @@ in {
         inherit (lib) optionalAttrs;
         inherit (config.niksos.editor.primary) escapedLaunchCommand desktopId;
       in {
-        inherit (den.lib.niksos.editor) options;
+        options = den.lib.niksos.editor.options config;
 
         config = {
           home.sessionVariables = {

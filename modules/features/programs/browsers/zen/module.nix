@@ -2,7 +2,10 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  launchCommand = ["zen-beta"];
+  desktopId = "zen-beta.desktop";
+in {
   flake-file.inputs = {
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -14,6 +17,14 @@
   };
 
   den.aspects.zen = den.lib.niksos.browser.provider "zen" {
+    provides.pdf = den.lib.niksos.pdfViewer.providerAt ["zen" "pdf"] "zen" {
+      includes = [den.aspects.zen];
+      homeManager = {
+        niksos.pdfViewer.providers.zen = {inherit launchCommand desktopId;};
+        xdg.mimeApps.associations.added."application/pdf" = [desktopId];
+      };
+    };
+
     homeManager = {
       assets,
       config,
@@ -23,8 +34,7 @@
       imports = [inputs.zen-browser.homeModules.beta];
 
       niksos.browser.providers.zen = {
-        launchCommand = ["zen-beta"];
-        desktopId = "zen-beta.desktop";
+        inherit launchCommand desktopId;
         appId = "zen-beta";
       };
 

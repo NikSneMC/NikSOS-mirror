@@ -3,9 +3,9 @@
   lib,
   ...
 }: let
-  inherit (lib) genAttrs mkOption;
+  inherit (lib) head mkOption optionalAttrs;
   inherit (lib.types) nonEmptyStr;
-  inherit (den.lib.niksos) mkProgramCapability;
+  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability;
 in {
   den = {
     lib.niksos.browser = mkProgramCapability {
@@ -26,7 +26,8 @@ in {
 
     aspects.browser = {
       homeManager = {config, ...}: let
-        inherit (config.niksos.browser.primary) escapedLaunchCommand desktopId;
+        inherit (config.niksos) browser;
+        inherit (browser) providers providerOrder;
         mimeTypes = [
           "application/json"
           "application/x-extension-htm"
@@ -44,13 +45,15 @@ in {
           "x-scheme-handler/unknown"
         ];
       in {
-        inherit (den.lib.niksos.browser) options;
+        options = den.lib.niksos.browser.options config;
 
         config = {
-          home.sessionVariables.BROWSER = escapedLaunchCommand;
+          home.sessionVariables = optionalAttrs (providerOrder != []) {
+            BROWSER = providers.${head providerOrder}.escapedLaunchCommand;
+          };
           xdg.mimeApps = {
             enable = true;
-            defaultApplications = genAttrs mimeTypes (_: [desktopId]);
+            defaultApplications = browser |> mkMimeDefaults mimeTypes;
           };
         };
       };

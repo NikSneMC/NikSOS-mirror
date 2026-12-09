@@ -26,7 +26,7 @@ in {
       homeManager = {config, ...}: let
         inherit (config.niksos.terminalEmulator) primary;
       in {
-        inherit (niksos.terminalEmulator) options;
+        options = niksos.terminalEmulator.options config;
 
         config = {
           home.sessionVariables.TERMINAL = primary.escapedLaunchCommand;

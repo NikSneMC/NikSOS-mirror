@@ -1,6 +1,11 @@
-{
-  den.aspects.zathura = {
+{den, ...}: {
+  den.aspects.zathura = den.lib.niksos.pdfViewer.provider "zathura" {
     homeManager = {
+      niksos.pdfViewer.providers.zathura = {
+        launchCommand = ["zathura"];
+        desktopId = "org.pwmt.zathura-pdf-mupdf.desktop";
+      };
+
       programs.zathura = {
         enable = true;
 

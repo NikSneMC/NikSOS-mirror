@@ -50,7 +50,7 @@ in {
         ];
       in {
         imports = [inputs.nixcord.homeModules.nixcord];
-        inherit (den.lib.niksos.discordClient) options;
+        options = den.lib.niksos.discordClient.options config;
 
         config = {
           xdg.mimeApps = {

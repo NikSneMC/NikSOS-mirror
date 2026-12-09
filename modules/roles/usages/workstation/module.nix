@@ -70,6 +70,7 @@
       wireshark
       xdg
       xkb
+      zathura.asPrimary
       zed
       zen.asPrimary
       udiskie

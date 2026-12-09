@@ -22,12 +22,7 @@
       image = xdgAssociations "image" imageViewer ["png" "svg" "jpeg" "gif"];
       video = xdgAssociations "video" videoPlayer ["mp4" "avi" "mkv"];
       audio = xdgAssociations "audio" audioPlayer ["mp3" "flac" "wav" "aac"];
-      associations = mapAttrs (_: v: (map (e: "${e}.desktop") v)) ({
-          "application/pdf" = ["org.pwmt.zathura-pdf-mupdf"];
-        }
-        // image
-        // video
-        // audio);
+      associations = (image // video // audio) |> mapAttrs (_: map (e: "${e}.desktop"));
     in {
       xdg = {
         enable = true;

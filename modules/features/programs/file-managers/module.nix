@@ -21,7 +21,7 @@ in {
 
     aspects.file-manager = {
       homeManager = {config, ...}: {
-        inherit (den.lib.niksos.fileManager) options;
+        options = den.lib.niksos.fileManager.options config;
 
         config.xdg.mimeApps.defaultApplications."inode/directory" = [config.niksos.fileManager.primary.desktopId];
       };
