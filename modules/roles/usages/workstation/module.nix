@@ -13,7 +13,7 @@
       dconf
       ddcutil
       development
-      discord.asSecondary
+      discord-phoenix.asSecondary
       docker
       equibop.asPrimary
       fcitx5
