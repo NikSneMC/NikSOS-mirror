@@ -43,7 +43,6 @@ in {
         loader = {
           grub = {
             enable = true;
-            useOSProber = true;
             extraFiles."theme/logo.png" = mkForce niksos-logo;
             configurationLimit = 25;
           };
