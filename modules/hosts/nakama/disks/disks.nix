@@ -22,23 +22,31 @@ in {
         root = {
           size = "100%";
           content = {
-            type = "btrfs";
-            extraArgs = ["-f"];
-            subvolumes = mkSubvolumes [
-              "/"
-              {
-                mountOptions = ["compress=zstd"];
-                mountpoint = "/home";
-              }
-              {
-                mountOptions = ["compress=zstd" "noatime"];
-                mountpoint = "/nix";
-              }
-            ];
-            mountpoint = "/";
-            swap.swapfile = {
-              size = "32G";
-              priority = 0;
+            type = "luks";
+            name = "cryptroot";
+            settings = {
+              allowDiscards = true;
+              crypttabExtraOpts = ["tpm2-device=auto"];
+            };
+            content = {
+              type = "btrfs";
+              extraArgs = ["-f"];
+              subvolumes = mkSubvolumes [
+                "/"
+                {
+                  mountOptions = ["compress=zstd"];
+                  mountpoint = "/home";
+                }
+                {
+                  mountOptions = ["compress=zstd" "noatime"];
+                  mountpoint = "/nix";
+                }
+              ];
+              mountpoint = "/";
+              swap.swapfile = {
+                size = "32G";
+                priority = 0;
+              };
             };
           };
         };
