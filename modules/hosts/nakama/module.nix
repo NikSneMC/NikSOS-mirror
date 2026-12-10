@@ -48,6 +48,10 @@ in {
             efiSysMountPoint = "/boot";
           };
         };
+
+        kernelParams = [
+          "nvme.quirks=2646:501f:no_fua"
+        ];
       };
 
       zramSwap.enable = true;
