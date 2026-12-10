@@ -50,10 +50,7 @@ in {
         };
       };
 
-      zramSwap = {
-        enable = true;
-        memoryPercent = 75; # FIXME: Buy more ram
-      };
+      zramSwap.enable = true;
 
       theme = {
         flavor = "mocha";
