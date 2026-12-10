@@ -17,7 +17,6 @@ in {
       razer
       # builders
       niri
-      nginx
       obs-studio
       cli-proxy-api
       virt-manager
