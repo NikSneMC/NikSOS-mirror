@@ -29,7 +29,8 @@
 
     zellij = {
       homeManager = args: let
-        inherit (builtins) concatStringsSep;
+        inherit (builtins) concatStringsSep toJSON;
+        plugins = import ./plugins args;
       in {
         imports = [./layouts];
 
@@ -49,13 +50,20 @@
             ui.pane_frames.rounded_corners = true;
           };
 
-          extraConfig =
-            [
-              ./plugins.nix
-              ./binds.nix
-            ]
-            |> map (file: import file args)
-            |> concatStringsSep "\n";
+          extraConfig = concatStringsSep "\n" [
+            (plugins.config)
+            (import ./binds.nix args)
+          ];
+        };
+
+        xdg.cacheFile = {
+          "zellij/permissions.kdl".text = plugins.permissions;
+          "zellij/desktop_integration.json".text = toJSON {
+            flags = [
+              "WizardDismissed"
+              "SetupNeverShow"
+            ];
+          };
         };
       };
     };
