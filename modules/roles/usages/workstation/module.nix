@@ -55,8 +55,6 @@
       plymouth
       pointer-cursor
       playerctl
-      podman
-      podman-compose
       podman-desktop
       power-profiles
       printing

@@ -3,7 +3,7 @@
     packages = {pkgs, ...}: {
       t3code-nightly = pkgs.t3code.override {
         t3code-unwrapped = pkgs.t3code.unwrapped.overrideAttrs (finalAttrs: {
-          version = "0.1.12-nightly.20261120.5009";
+          version = "0.1.16-nightly.20261212.6106";
           src = pkgs.fetchFromGitHub {
             owner = "pingdotgg";
             repo = "t3code";
