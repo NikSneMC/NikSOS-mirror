@@ -10,6 +10,11 @@
   };
 
   den.aspects.spicetify = {
+    desktopBinds."Mod+Shift+P" = {
+      description = "Launch music player";
+      command = ["spotify"];
+    };
+
     homeManager = {
       inputs',
       config,

@@ -11,9 +11,9 @@
   mimeAdapter = purpose: capability: mimeTypes:
     den.lib.niksos.${capability}.providerAt ["zen" purpose] "zen" {
       includes = [den.aspects.zen];
+      xdgApps.addedAssociations = genAttrs mimeTypes (_: [desktopId]);
       homeManager = {
         niksos.${capability}.providers.zen = {inherit launchCommand desktopId mimeTypes;};
-        xdg.mimeApps.associations.added = genAttrs mimeTypes (_: [desktopId]);
       };
     };
 in {

@@ -16,7 +16,7 @@ in {
       hibernation
       razer
       # builders
-      niri.workstation
+      niri
       obs-studio
       cli-proxy-api
       virt-manager

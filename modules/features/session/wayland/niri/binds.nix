@@ -1,27 +1,74 @@
 {
-  config,
-  lib,
-  ...
-}: let
-  inherit (import ./lib.nix {inherit lib;}) mkBinds mkWorkspacesBinds mkColumnsBinds;
-in {
-  programs.niri.settings = with config.lib.niri.actions; {
-    binds = let
-      fish = spawn "fish" "-c";
+  den.aspects.niri.homeManager = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: let
+    inherit (builtins) attrNames intersectAttrs mapAttrs;
+    inherit (lib) concatStringsSep escapeShellArg escapeShellArgs foldl' getExe;
+    inherit (import ./lib.nix {inherit lib;}) mkBinds mkWorkspacesBinds mkColumnsBinds;
+    inherit (config.lib.niri.actions) spawn;
 
-      noctalia = spawn "noctalia" "msg";
-      noctalia-panel = noctalia "panel-toggle";
-      noctalia-launcher = noctalia-panel "launcher";
-      noctalia-control = noctalia-panel "control-center";
-
-      niksosProgram = providerKind: providerName:
-        spawn config.niksos.${providerName}.${providerKind}.launchCommand;
-      primary = niksosProgram "primary";
+    mergeBinds = foldl' (merged: bindings: let
+      conflicts = attrNames (intersectAttrs merged bindings);
     in
-      mkBinds true (
+      if conflicts == []
+      then merged // bindings
+      else throw "Conflicting Niri bindings: ${concatStringsSep ", " conflicts}") {};
+
+    fish = spawn "fish" "-c";
+    scratchpadAction = {
+      field,
+      value,
+    }: command: let
+      matchField =
+        {
+          appId = "app_id";
+          title = "title";
+        }.${
+          field
+        };
+      script = pkgs.writeShellScript "niri-toggle-scratchpad" ''
+        set -eu
+        windows=$(niri msg --json windows)
+        id=$(printf '%s\n' "$windows" | ${getExe pkgs.jaq} -r \
+          --arg field ${escapeShellArg matchField} --arg value ${escapeShellArg value} \
+          'first(.[] | select(.[$field] == $value) | .id) // empty')
+        if [ -n "$id" ]; then
+          exec niri msg action close-window --id "$id"
+        fi
+        exec ${escapeShellArgs command}
+      '';
+    in
+      spawn "${script}";
+
+    portable =
+      config.niksos.resolvedDesktopBinds
+      |> mapAttrs (_: {
+        description,
+        command,
+        repeat,
+        allowWhenLocked,
+        cooldownMs,
+        scratchpad,
+      }: {
+        desc = description;
+        action =
+          if scratchpad == null
+          then spawn command
+          else scratchpadAction scratchpad command;
+        inherit repeat;
+        allow-when-locked = allowWhenLocked;
+        cooldown-ms = cooldownMs;
+      });
+  in {
+    programs.niri.settings = with config.lib.niri.actions; {
+      binds = mkBinds true (mergeBinds [
+        portable
         (mkWorkspacesBinds config)
-        // (mkColumnsBinds 10)
-        // {
+        (mkColumnsBinds 10)
+        {
           "Mod+Ctrl+K" = {
             desc = "Enter the `kill mode`";
             action = fish "pkill -9 -P $(niri msg -j pick-window | jaq .pid)";
@@ -78,121 +125,19 @@ in {
             action = set-dynamic-cast-monitor;
           };
 
-          "Mod+Ctrl+Alt+S" = {
-            desc = "Reload noctalia";
-            action = noctalia "config-reload";
-          };
-
-          "Mod+A" = {
-            desc = "Launch app menu";
-            action = noctalia-launcher;
-          };
-          "Mod+B" = {
-            desc = "Launch primary browser";
-            action = primary "browser";
-          };
-          "Mod+E" = {
-            desc = "Launch file manager";
-            action = primary "fileManager";
-          };
-          "Mod+I" = {
-            desc = "Open noctalia settings";
-            action = noctalia "settings-toggle";
-          };
-          "Mod+N" = {
-            desc = "Open notification center";
-            action = noctalia-control "notifications";
-          };
-          "Mod+R" = {
-            desc = "Execute command";
-            action = noctalia-launcher "/r ";
-          };
-          "Mod+T" = {
-            desc = "Launch terminal";
-            action = spawn "xdg-terminal-exec";
-          };
-          "Mod+V" = {
-            desc = "Open clipboard history";
-            action = noctalia-panel "clipboard";
-          };
-          # "Mod+X" = # {
-          #   desc = "Delete an item from the clipboard history";
-          #   action = fish "noctalia clipboard search --json -l 1 | jq '.entries[0].id' | xargs noctalia clipboard delete";
-          # };
-          "Mod+Escape" = {
-            desc = "Open logout menu";
-            action = noctalia-panel "session";
-          };
-          "Mod+Semicolon" = {
-            desc = "Open emoju menu";
-            action = noctalia-launcher "/emo ";
-          };
           "Mod+Alt+Tab" = {
             desc = "Toggle overview";
             action = toggle-overview;
           };
+        }
 
-          "Mod+Shift+G" = {
-            desc = "Lock session";
-            action = noctalia "session" "lock";
-          };
-          "Mod+Shift+N" = {
-            desc = "Mute notifications";
-            action = noctalia "notification-dnd-toggle";
-          };
-          "Mod+Shift+X" = {
-            desc = "Clear clipboard";
-            action = noctalia "clipboard-clear";
-          };
-
-          "Mod+Shift+S" = {
-            desc = "Take a screenshot";
-            action = noctalia "screenshot-region";
-          };
-          # "Mod+Shift+Ctrl+S" = {
-          #   desc = "Take a screenshot (window)";
-          #   action = noctalia "screenshot-window";
-          # };
-          "Mod+Shift+Alt+S" = {
-            desc = "Take a screenshot (screen)";
-            action = noctalia "screenshot-fullscreen";
-          };
-          "Mod+Shift+Ctrl+Alt+S" = {
-            desc = "Take a screenshot (all screens)";
-            action = noctalia "screenshot-fullscreen" "all";
+        {
+          "Mod+Ctrl+P" = {
+            desc = "Toggle airplane mode";
+            action = fish "toggle_airplane_mode";
           };
         }
-        // (
-          let
-            toggle_scratchpad = selector: command: fish "niri msg action close-window --id $(niri msg -j windows | jaq -c '.[] | select(${selector}) | .id') || ${command}";
-          in {
-            "Mod+Ctrl+B" = {
-              desc = "Toggle bluetooth";
-              action = noctalia "bluetooth-toggle";
-            };
-            "Mod+Ctrl+M" = {
-              desc = "Toggle monitor configuration menu";
-              action = toggle_scratchpad ".app_id == \"nwg-displays\"" "nwg-displays";
-            };
-            "Mod+Ctrl+N" = {
-              desc = "Toggle night mode";
-              action = noctalia "nightlight-force-toggle";
-            };
-            "Mod+Ctrl+P" = {
-              desc = "Toggle airplane mode";
-              action = fish "toggle_airplane_mode";
-            };
-            "Mod+Ctrl+V" = {
-              desc = "Toggle volume menu";
-              action = toggle_scratchpad ".app_id == \"org.pulseaudio.pavucontrol\"" "pavucontrol";
-            };
-            "Mod+Ctrl+W" = {
-              desc = "Toggle wi-fi";
-              action = noctalia "wifi-toggle";
-            };
-          }
-        )
-        // {
+        {
           "Mod+K" = {
             desc = "Focus the window above";
             action = focus-window-up;
@@ -403,90 +348,20 @@ in {
             desc = "Move the focused workspace to the monitor to the right";
             action = move-workspace-to-monitor-right;
           };
-
-          "XF86MonBrightnessUp" = {
-            desc = "Increase brightness";
-            action = noctalia "brightness-up";
-            allow-when-locked = true;
-            repeat = true;
-          };
-          "XF86MonBrightnessDown" = {
-            desc = "Decrease brightness";
-            action = noctalia "brightness-down";
-            allow-when-locked = true;
-            repeat = true;
-          };
-
-          "XF86AudioRaiseVolume" = {
-            desc = "Increase volume";
-            action = noctalia "volume-up";
-            allow-when-locked = true;
-            repeat = true;
-          };
-          "XF86AudioLowerVolume" = {
-            desc = "Decrease volume";
-            action = noctalia "volume-down";
-            allow-when-locked = true;
-            repeat = true;
-          };
-          "Ctrl+XF86AudioRaiseVolume" = {
-            desc = "Increase volume by 1%";
-            action = noctalia "volume-up" "1";
-            allow-when-locked = true;
-            repeat = true;
-          };
-          "Ctrl+XF86AudioLowerVolume" = {
-            desc = "Decrease volume by 1%";
-            action = noctalia "volume-down" "1";
-            allow-when-locked = true;
-            repeat = true;
-          };
-
-          "XF86AudioMute" = {
-            desc = "Mute audio";
-            action = noctalia "volume-mute";
-            allow-when-locked = true;
-          };
-          "XF86AudioMicMute" = {
-            desc = "Mute microphone";
-            action = noctalia "mic-mute";
-            allow-when-locked = true;
-          };
-
-          "XF86AudioPlay" = {
-            desc = "Toggle media play/pause";
-            action = noctalia "media" "toggle";
-            allow-when-locked = true;
-          };
-          "XF86AudioPrev" = {
-            desc = "Move to the previous track";
-            action = noctalia "media" "previous";
-            allow-when-locked = true;
-          };
-          "XF86AudioNext" = {
-            desc = "Move to the next track";
-            action = noctalia "media" "next";
-            allow-when-locked = true;
-          };
-
-          "Mod+Ctrl+D" = {
-            desc = "Power off all monitors via DPMS";
-            action = noctalia "dpms-off";
-            allow-when-locked = true;
-          };
         }
-      );
+      ]);
 
-    recent-windows.binds = with recent-windows;
-      mkBinds false {
-        "Mod+Tab" = {
-          desc = "Switch to the next recent window";
-          action = next-window;
+      recent-windows.binds = with recent-windows;
+        mkBinds false {
+          "Mod+Tab" = {
+            desc = "Switch to the next recent window";
+            action = next-window;
+          };
+          "Mod+Shift+Tab" = {
+            desc = "Switch to the previous recent window";
+            action = previous-window;
+          };
         };
-        "Mod+Shift+Tab" = {
-          desc = "Switch to the previous recent window";
-          action = previous-window;
-        };
-      };
+    };
   };
 }

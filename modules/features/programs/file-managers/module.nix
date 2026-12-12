@@ -6,5 +6,13 @@
   };
 in {
   den.lib.niksos.fileManager = capability;
-  den.aspects.file-manager.homeManager = capability.homeManager;
+  den.aspects.file-manager = {
+    inherit (capability) homeManager xdgApps;
+    desktopBinds = {
+      "Mod+E" = {
+        description = "Launch file manager";
+        command.capability = "fileManager";
+      };
+    };
+  };
 }

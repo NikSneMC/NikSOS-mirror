@@ -5,7 +5,7 @@
 }: let
   inherit (lib) head mkOption optionalAttrs;
   inherit (lib.types) nonEmptyStr nullOr;
-  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability rankedProviders;
+  inherit (den.lib.niksos) mkProgramCapability rankedProviders;
 in {
   den = {
     lib.niksos.editor = mkProgramCapability {
@@ -22,6 +22,8 @@ in {
     };
 
     aspects.editor = {
+      xdgApps.capabilities.editor = ["text/plain"];
+
       homeManager = {config, ...}: let
         inherit (config.niksos) editor;
         ranked = rankedProviders editor;
@@ -32,10 +34,6 @@ in {
           home.sessionVariables = optionalAttrs (ranked != []) {
             EDITOR = (head ranked).escapedLaunchCommand;
             VISUAL = (head ranked).escapedLaunchCommand;
-          };
-          xdg.mimeApps = {
-            enable = true;
-            defaultApplications = editor |> mkMimeDefaults ["text/plain"];
           };
         };
       };

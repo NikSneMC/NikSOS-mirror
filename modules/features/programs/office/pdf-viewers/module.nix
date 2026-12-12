@@ -6,5 +6,7 @@
   };
 in {
   den.lib.niksos.pdfViewer = capability;
-  den.aspects.pdf-viewer.homeManager = capability.homeManager;
+  den.aspects.pdf-viewer = {
+    inherit (capability) homeManager xdgApps;
+  };
 }

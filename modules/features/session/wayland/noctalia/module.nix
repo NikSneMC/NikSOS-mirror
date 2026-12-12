@@ -20,6 +20,8 @@
   };
 
   den.aspects.noctalia = {
+    desktopBinds = import ./binds.nix;
+
     provides = {
       plugins = {
         includes = [den.aspects.noctalia];
@@ -31,6 +33,10 @@
       twoFactor = {
         includes = [den.aspects.noctalia];
         homeManager.imports = [./launcher/2fa.nix];
+        desktopBinds."Mod+Shift+A" = {
+          description = "Open 2fa menu";
+          command = ["noctalia" "msg" "panel-toggle" "launcher" "/2fa "];
+        };
       };
     };
 

@@ -2,6 +2,7 @@
   den.aspects.workstation = {
     includes = with den.aspects; [
       accounts
+      amnezia.scratchpad
       amberol.asPrimary
       backlight
       blockbench
@@ -88,7 +89,10 @@
       theme.system
     ];
 
-    homeManager.xdg.portal.config.common.default = ["gtk"];
+    homeManager = {
+      imports = [./niri-rules.nix];
+      xdg.portal.config.common.default = ["gtk"];
+    };
 
     os = {
       hardware.enableRedistributableFirmware = true;

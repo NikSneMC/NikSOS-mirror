@@ -24,6 +24,12 @@ in {
     };
 
     aspects.terminal-emulator = {
+      desktopBinds = {
+        "Mod+T" = {
+          description = "Launch terminal";
+          command = ["xdg-terminal-exec"];
+        };
+      };
       homeManager = {config, ...}: let
         ranked = rankedProviders config.niksos.terminalEmulator;
       in {

@@ -1,5 +1,10 @@
 {
   den.aspects.ani-cli = {
+    desktopBinds."Mod+Shift+W" = {
+      description = "Launch ani-cli";
+      command = ["ani-cli"];
+    };
+
     provides = {
       noctalia-menu.homeManager.programs.ani-cli.useNoctaliaMenu = true;
     };

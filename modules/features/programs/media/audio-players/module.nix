@@ -11,5 +11,7 @@
   };
 in {
   den.lib.niksos.audioPlayer = capability;
-  den.aspects.audio-player.homeManager = capability.homeManager;
+  den.aspects.audio-player = {
+    inherit (capability) homeManager xdgApps;
+  };
 }

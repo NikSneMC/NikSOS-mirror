@@ -4,8 +4,9 @@
   ...
 }: let
   inherit (builtins) elem filter;
-  inherit (lib) filterAttrs genAttrs mkOption unique;
-  inherit (lib.types) listOf nonEmptyStr;
+  inherit (builtins) attrValues concatLists mapAttrs;
+  inherit (lib) filterAttrs genAttrs mkIf mkOption unique zipAttrsWith;
+  inherit (lib.types) attrsOf listOf nonEmptyStr submodule;
   inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability rankedProviders;
 in {
   den.lib.niksos.mkMimeDefaults = mimeTypes: capability: let
@@ -41,15 +42,57 @@ in {
   in
     capability
     // {
-      homeManager = {config, ...}: {
-        options = capability.options config;
+      homeManager = {config, ...}: {options = capability.options config;};
+      xdgApps.capabilities.${name} = mimeTypes;
+    };
 
-        config.xdg.mimeApps = {
+  den.classes.xdgApps.description = "Desktop application and MIME handler contributions";
+
+  den.policies.xdg-apps-to-home-manager = {user, ...}:
+    lib.optional (builtins.elem "homeManager" user.classes) (den.lib.policy.route {
+      fromClass = "xdgApps";
+      intoClass = "homeManager";
+      path = ["niksos" "xdgApps"];
+    });
+
+  den.default.includes = [
+    den.policies.xdg-apps-to-home-manager
+    {
+      homeManager = {config, ...}: let
+        inherit (config.niksos.xdgApps) capabilities addedAssociations;
+        defaults =
+          capabilities
+          |> mapAttrs (name: mimeTypes: mkMimeDefaults mimeTypes config.niksos.${name})
+          |> attrValues
+          |> zipAttrsWith (_: values: values |> concatLists |> unique);
+        mimeMap = attrsOf (listOf nonEmptyStr);
+      in {
+        options.niksos.xdgApps = mkOption {
+          type = submodule {
+            options = {
+              capabilities = mkOption {
+                type = mimeMap;
+                default = {};
+                description = "MIME types managed by each ranked program capability.";
+              };
+              addedAssociations = mkOption {
+                type = mimeMap;
+                default = {};
+                description = "Additional MIME associations not advertised by desktop entries.";
+              };
+            };
+          };
+          default = {};
+        };
+
+        config.xdg.mimeApps = mkIf (capabilities != {} || addedAssociations != {}) {
           enable = true;
-          defaultApplications = config.niksos.${name} |> mkMimeDefaults mimeTypes;
+          defaultApplications = defaults;
+          associations.added = mapAttrs (_: unique) addedAssociations;
         };
       };
-    };
+    }
+  ];
 
   den.aspects.mimeapps = {
     homeManager = {

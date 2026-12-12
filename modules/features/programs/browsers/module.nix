@@ -5,7 +5,23 @@
 }: let
   inherit (lib) head mkOption optionalAttrs;
   inherit (lib.types) nonEmptyStr;
-  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability;
+  inherit (den.lib.niksos) mkProgramCapability;
+  mimeTypes = [
+    "application/json"
+    "application/x-extension-htm"
+    "application/x-extension-html"
+    "application/x-extension-shtml"
+    "application/x-extension-xht"
+    "application/x-extension-xhtml"
+    "application/xhtml+xml"
+    "text/html"
+    "x-scheme-handler/about"
+    "x-scheme-handler/chrome"
+    "x-scheme-handler/ftp"
+    "x-scheme-handler/http"
+    "x-scheme-handler/https"
+    "x-scheme-handler/unknown"
+  ];
 in {
   den = {
     lib.niksos.browser = mkProgramCapability {
@@ -25,35 +41,29 @@ in {
     };
 
     aspects.browser = {
+      xdgApps.capabilities.browser = mimeTypes;
+      desktopBinds = {
+        "Mod+B" = {
+          description = "Launch primary browser";
+          command.capability = "browser";
+        };
+        "Mod+Shift+B" = {
+          description = "Launch secondary browser";
+          command.capability = "browser";
+          command.role = "secondary";
+          optional = true;
+        };
+      };
+
       homeManager = {config, ...}: let
         inherit (config.niksos) browser;
         inherit (browser) providers providerOrder;
-        mimeTypes = [
-          "application/json"
-          "application/x-extension-htm"
-          "application/x-extension-html"
-          "application/x-extension-shtml"
-          "application/x-extension-xht"
-          "application/x-extension-xhtml"
-          "application/xhtml+xml"
-          "text/html"
-          "x-scheme-handler/about"
-          "x-scheme-handler/chrome"
-          "x-scheme-handler/ftp"
-          "x-scheme-handler/http"
-          "x-scheme-handler/https"
-          "x-scheme-handler/unknown"
-        ];
       in {
         options = den.lib.niksos.browser.options config;
 
         config = {
           home.sessionVariables = optionalAttrs (providerOrder != []) {
             BROWSER = providers.${head providerOrder}.escapedLaunchCommand;
-          };
-          xdg.mimeApps = {
-            enable = true;
-            defaultApplications = browser |> mkMimeDefaults mimeTypes;
           };
         };
       };

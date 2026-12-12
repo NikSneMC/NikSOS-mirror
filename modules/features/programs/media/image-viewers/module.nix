@@ -11,5 +11,7 @@
   };
 in {
   den.lib.niksos.imageViewer = capability;
-  den.aspects.image-viewer.homeManager = capability.homeManager;
+  den.aspects.image-viewer = {
+    inherit (capability) homeManager xdgApps;
+  };
 }

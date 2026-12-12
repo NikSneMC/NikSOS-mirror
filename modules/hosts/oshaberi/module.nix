@@ -4,6 +4,7 @@
   den.aspects.oshaberi = {
     includes = with den.aspects; [
       live-iso
+      amnezia.scratchpad
       boot.cachyos
 
       niri

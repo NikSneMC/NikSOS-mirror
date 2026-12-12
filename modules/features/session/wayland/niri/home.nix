@@ -1,6 +1,5 @@
 {config, ...}: {
   imports = [
-    ./binds.nix
     ./input.nix
     ./layout.nix
     ./rules.nix

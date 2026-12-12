@@ -19,5 +19,7 @@
   };
 in {
   den.lib.niksos.archiveHandler = capability;
-  den.aspects.archive-handler.homeManager = capability.homeManager;
+  den.aspects.archive-handler = {
+    inherit (capability) homeManager xdgApps;
+  };
 }

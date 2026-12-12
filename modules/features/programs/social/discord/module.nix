@@ -6,7 +6,7 @@
 }: let
   inherit (lib) mkDefault mkOption;
   inherit (lib.types) nonEmptyStr nullOr;
-  inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability;
+  inherit (den.lib.niksos) mkProgramCapability;
 in {
   flake-file.inputs = {
     nixcord = {
@@ -40,6 +40,20 @@ in {
     };
 
     aspects.discord-client = {
+      xdgApps.capabilities.discordClient = ["x-scheme-handler/discord"];
+      desktopBinds = {
+        "Mod+D" = {
+          description = "Launch primary Discord client";
+          command.capability = "discordClient";
+        };
+        "Mod+Shift+D" = {
+          description = "Launch secondary Discord client";
+          command.capability = "discordClient";
+          command.role = "secondary";
+          optional = true;
+        };
+      };
+
       homeManager = {config, ...}: let
         inherit (config.theme) flavor accent;
         themes = [
@@ -52,11 +66,6 @@ in {
         options = den.lib.niksos.discordClient.options config;
 
         config = {
-          xdg.mimeApps = {
-            enable = true;
-            defaultApplications = config.niksos.discordClient |> mkMimeDefaults ["x-scheme-handler/discord"];
-          };
-
           programs.nixcord = {
             enable = true;
             discord.enable = mkDefault false;

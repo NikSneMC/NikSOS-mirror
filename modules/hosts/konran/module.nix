@@ -9,7 +9,7 @@
       amd
       razer
       builder
-      niri.workstation
+      niri
       obs-studio
       thermald
       virt-manager

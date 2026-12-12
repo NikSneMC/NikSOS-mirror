@@ -1,5 +1,10 @@
 {
   den.aspects.t3code = {
+    desktopBinds."Mod+Shift+V" = {
+      description = "Launch vibecode app";
+      command = ["t3code"];
+    };
+
     packages = {pkgs, ...}: {
       t3code-nightly = pkgs.t3code.override {
         t3code-unwrapped = pkgs.t3code.unwrapped.overrideAttrs (finalAttrs: {
