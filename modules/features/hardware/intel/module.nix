@@ -2,7 +2,7 @@
   den.aspects.intel = {
     os = {pkgs, ...}: {
       hardware.graphics.extraPackages = with pkgs; [
-        vaapiIntel
+        intel-vaapi-driver
         intel-media-driver
       ];
     };

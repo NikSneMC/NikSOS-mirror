@@ -9,6 +9,7 @@ in {
             "workstation"
             "server"
             "gateway"
+            "live-iso"
           ];
           default = "workstation";
         };

@@ -1,101 +1,114 @@
-{assets, ...}: {
-  programs.noctalia.settings = {
-    widget = {
-      launcher = {
-        type = "launcher";
-        custom_image = "${assets}/niksos/niksos100.png";
-      };
-      workspaces = {
-        type = "workspaces";
-        label_source = "name";
-        empty_color = "surface_container";
-        hide_when_empty = true;
-        labels_only_when_occupied = true;
-        occupied_color = "outline_variant";
-      };
-      anilist = {
-        type = "cleboost/anilist:tracker";
-      };
-      pomodoro = {
-        type = "thepunkoff/pomodoro:widget";
-      };
+{
+  assets,
+  config,
+  lib,
+  ...
+}: let
+  inherit (lib) mkEnableOption optionalAttrs optionals;
+  inherit (config.niksos.noctalia) pluginWidgets;
+in {
+  options.niksos.noctalia.pluginWidgets = mkEnableOption "third-party widgets in the shared Noctalia bar";
 
-      catwalk = {
-        type = "dotnetrob/cat:cat";
-        show_cpu_percent = true;
-        cat_color = "on_surface";
-        cat_color_mode = "custom";
-      };
-      temp = {
-        type = "sysmon";
-        visualization = "none";
-        show_value = true;
-        stat = "cpu_temp";
-      };
-      ram = {
-        type = "sysmon";
-        visualization = "none";
-        show_value = true;
-        stat = "ram_pct";
-      };
-      clock = {
-        type = "clock";
-        tooltip_format = "{:%H:%M:%S}";
-      };
-      date = {
-        type = "clock";
-        color = "primary";
-        format = "{:%d %m}";
-      };
-      bongo_cat = {
-        type = "noctalia/bongocat:cat";
-        audio_spectrum = true;
-        tappy_mode = true;
-        use_mpris_filter = true;
-      };
+  config.programs.noctalia.settings = {
+    widget =
+      {
+        launcher = {
+          type = "launcher";
+          custom_image = "${assets}/niksos/niksos100.png";
+        };
+        workspaces = {
+          type = "workspaces";
+          label_source = "name";
+          empty_color = "surface_container";
+          hide_when_empty = true;
+          labels_only_when_occupied = true;
+          occupied_color = "outline_variant";
+        };
 
-      privacy = {
-        type = "privacy";
-        hide_inactive = true;
-        active_color = "error";
+        temp = {
+          type = "sysmon";
+          visualization = "none";
+          show_value = true;
+          stat = "cpu_temp";
+        };
+        ram = {
+          type = "sysmon";
+          visualization = "none";
+          show_value = true;
+          stat = "ram_pct";
+        };
+        clock = {
+          type = "clock";
+          tooltip_format = "{:%H:%M:%S}";
+        };
+        date = {
+          type = "clock";
+          color = "primary";
+          format = "{:%d %m}";
+        };
+
+        privacy = {
+          type = "privacy";
+          hide_inactive = true;
+          active_color = "error";
+        };
+        tray = {
+          type = "tray";
+          drawer = true;
+          drawer_columns = 5;
+          match_adjacent_spacing = true;
+        };
+        notifications = {
+          type = "notifications";
+          color = "primary";
+        };
+        bluetooth = {
+          type = "bluetooth";
+          color = "primary";
+        };
+        network = {
+          type = "network";
+          color = "primary";
+          show_label = false;
+        };
+        output_volume = {
+          type = "volume";
+          device = "output";
+        };
+        input_volume = {
+          type = "volume";
+          device = "input";
+        };
+        keyboard_layout = {
+          type = "keyboard_layout";
+          hide_when_single_layout = true;
+          show_glyph = false;
+        };
+      }
+      // optionalAttrs pluginWidgets {
+        anilist = {
+          type = "cleboost/anilist:tracker";
+        };
+        pomodoro = {
+          type = "thepunkoff/pomodoro:widget";
+        };
+        catwalk = {
+          type = "dotnetrob/cat:cat";
+          show_cpu_percent = true;
+          cat_color = "on_surface";
+          cat_color_mode = "custom";
+        };
+        bongo_cat = {
+          type = "noctalia/bongocat:cat";
+          audio_spectrum = true;
+          tappy_mode = true;
+          use_mpris_filter = true;
+        };
+        udiskie = {
+          type = "aristides/udiskie:status";
+          hide_when_empty = true;
+        };
       };
-      udiskie = {
-        type = "aristides/udiskie:status";
-        hide_when_empty = true;
-      };
-      tray = {
-        type = "tray";
-        drawer = true;
-        drawer_columns = 5;
-        match_adjacent_spacing = true;
-      };
-      notifications = {
-        type = "notifications";
-        color = "primary";
-      };
-      bluetooth = {
-        type = "bluetooth";
-        color = "primary";
-      };
-      network = {
-        type = "network";
-        color = "primary";
-        show_label = false;
-      };
-      output_volume = {
-        type = "volume";
-        device = "output";
-      };
-      input_volume = {
-        type = "volume";
-        device = "input";
-      };
-      keyboard_layout = {
-        type = "keyboard_layout";
-        hide_when_single_layout = true;
-        show_glyph = false;
-      };
-    };
     bar = {
       order = ["main"];
       main = {
@@ -145,36 +158,40 @@
             border_width = 1;
           }
         ];
-        start = [
-          "launcher"
-          "clipboard"
-          "workspaces"
-          "caffeine"
-          "power_profile"
-          "anilist"
-          "pomodoro"
-        ];
-        center = [
-          "catwalk"
-          "temp"
-          "ram"
-          "group:datetime"
-          "battery"
-          "weather"
-          "bongo_cat"
-        ];
-        end = [
-          "privacy"
-          "udiskie"
-          "tray"
-          "notifications"
-          "brightness"
-          "bluetooth"
-          "network"
-          "output_volume"
-          "input_volume"
-          "keyboard_layout"
-        ];
+        start =
+          [
+            "launcher"
+            "clipboard"
+            "workspaces"
+            "caffeine"
+            "power_profile"
+          ]
+          ++ optionals pluginWidgets ["anilist" "pomodoro"];
+        center =
+          optionals pluginWidgets ["catwalk"]
+          ++ [
+            "temp"
+            "ram"
+            "group:datetime"
+            "battery"
+            "weather"
+          ]
+          ++ optionals pluginWidgets ["bongo_cat"];
+        end =
+          [
+            "privacy"
+          ]
+          ++ optionals pluginWidgets ["udiskie"]
+          ++ [
+            "tray"
+            "notifications"
+            "brightness"
+            "bluetooth"
+            "network"
+            "output_volume"
+            "input_volume"
+            "keyboard_layout"
+          ];
       };
     };
   };

@@ -1,5 +1,6 @@
 {
   assets,
+  den,
   inputs,
   ...
 }: let
@@ -16,23 +17,29 @@ in {
   };
 
   den.aspects.boot = {
-    os = {
+    includes = [den.aspects.boot.cachyos];
+
+    provides.cachyos.os = {
       lib,
       pkgs,
       ...
     }: let
-      inherit (lib) mkDefault mkForce;
+      inherit (lib) mkDefault;
     in {
       nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
 
       niksos.caches."cache.lantian.pub/lantian" = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
+      boot.kernelPackages = mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
+    };
 
+    os = {lib, ...}: let
+      inherit (lib) mkForce;
+    in {
       boot = {
         initrd.supportedFilesystems = ["fat32" "ext4" "btrfs" "ntfs"];
 
         binfmt.emulatedSystems = ["aarch64-linux"];
 
-        kernelPackages = mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
         consoleLogLevel = 3;
         kernelParams = [
           # "quiet"

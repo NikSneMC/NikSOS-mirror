@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
@@ -16,6 +20,20 @@
   };
 
   den.aspects.noctalia = {
+    provides = {
+      plugins = {
+        includes = [den.aspects.noctalia];
+        homeManager = {
+          imports = [./plugins.nix];
+          niksos.noctalia.pluginWidgets = true;
+        };
+      };
+      twoFactor = {
+        includes = [den.aspects.noctalia];
+        homeManager.imports = [./launcher/2fa.nix];
+      };
+    };
+
     os = {
       config,
       inputs',

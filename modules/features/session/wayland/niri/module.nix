@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   flake-file.inputs = {
     niri = {
       url = "github:NikSneMC/niri-flake/usable";
@@ -17,6 +21,11 @@
   };
 
   den.aspects.niri = {
+    provides.workstation = {
+      includes = [den.aspects.niri];
+      homeManager.imports = [./workstation-binds.nix ./workstation-rules.nix];
+    };
+
     os = {
       config,
       inputs',

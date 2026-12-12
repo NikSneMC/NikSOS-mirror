@@ -17,7 +17,6 @@ in {
       niksosProgram = providerKind: providerName:
         spawn config.niksos.${providerName}.${providerKind}.launchCommand;
       primary = niksosProgram "primary";
-      secondary = niksosProgram "secondary";
     in
       mkBinds true (
         (mkWorkspacesBinds config)
@@ -92,10 +91,6 @@ in {
             desc = "Launch primary browser";
             action = primary "browser";
           };
-          "Mod+D" = {
-            desc = "Launch primary Discord client";
-            action = primary "discordClient";
-          };
           "Mod+E" = {
             desc = "Launch file manager";
             action = primary "fileManager";
@@ -137,49 +132,13 @@ in {
             action = toggle-overview;
           };
 
-          "Mod+Shift+A" = {
-            desc = "Open 2fa menu";
-            action = noctalia-launcher "/2fa ";
-          };
-          "Mod+Shift+B" = {
-            desc = "Launch secondary browser";
-            action = secondary "browser";
-          };
-          "Mod+Shift+C" = {
-            desc = "Launch color picker";
-            action = spawn "hyprpicker" "--autocopy" "--notify" "--lowercase-hex";
-          };
-          "Mod+Shift+D" = {
-            desc = "Launch secondary Discord client";
-            action = secondary "discordClient";
-          };
           "Mod+Shift+G" = {
             desc = "Lock session";
             action = noctalia "session" "lock";
           };
-          "Mod+Shift+M" = {
-            desc = "Launch mail client";
-            action = spawn "thunderbird";
-          };
           "Mod+Shift+N" = {
             desc = "Mute notifications";
             action = noctalia "notification-dnd-toggle";
-          };
-          "Mod+Shift+P" = {
-            desc = "Launch music player";
-            action = spawn "spotify";
-          };
-          "Mod+Shift+T" = {
-            desc = "Launch Telegram";
-            action = spawn "AyuGram";
-          };
-          "Mod+Shift+V" = {
-            desc = "Launch vibecode app";
-            action = spawn "t3code";
-          };
-          "Mod+Shift+W" = {
-            desc = "Launch ani-cli";
-            action = spawn "ani-cli";
           };
           "Mod+Shift+X" = {
             desc = "Clear clipboard";
@@ -207,10 +166,6 @@ in {
           let
             toggle_scratchpad = selector: command: fish "niri msg action close-window --id $(niri msg -j windows | jaq -c '.[] | select(${selector}) | .id') || ${command}";
           in {
-            "Mod+Ctrl+A" = {
-              desc = "Toggle anti RKN software";
-              action = toggle_scratchpad ".title == \"AmneziaVPN\"" "AmneziaVPN";
-            };
             "Mod+Ctrl+B" = {
               desc = "Toggle bluetooth";
               action = noctalia "bluetooth-toggle";

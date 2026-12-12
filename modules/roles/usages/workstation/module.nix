@@ -48,7 +48,8 @@
       networking
       nix-registry
       nix-ld
-      noctalia
+      noctalia.plugins
+      noctalia.twoFactor
       office
       openssh-hardened
       pipewire

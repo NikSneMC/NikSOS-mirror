@@ -1,8 +1,4 @@
 {
-  imports = [
-    ./2fa.nix
-  ];
-
   programs.noctalia.settings.shell.launcher = {
     app_grid = false;
     auto_paste = "auto";

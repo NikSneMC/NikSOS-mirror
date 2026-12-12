@@ -1,5 +1,9 @@
 {
   x86_64-linux = {
+    mukuchi.role = "live-iso";
+
+    oshaberi.role = "live-iso";
+
     nakama = {
       users.niksne.sshKeys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINdhtDO3Z1MrC/uICq7qSW6yMPfPW5WgvavrFHXIUpcP niksne@nakama"
