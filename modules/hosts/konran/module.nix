@@ -6,6 +6,7 @@
   den.aspects.konran = {
     includes = with den.aspects; [
       workstation
+      stationary
       amd
       razer
       builder

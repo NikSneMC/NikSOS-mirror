@@ -4,9 +4,7 @@
       accounts
       amnezia.scratchpad
       amberol.asPrimary
-      backlight
       blockbench
-      boot
       # bottles
       catppuccin-tools
       celluloid.asPrimary
@@ -24,7 +22,6 @@
       gaming
       gdk-pixbuf
       gcr
-      gnome-keyring
       gnome-settings-daemon
       graphics
       gtk
@@ -34,8 +31,8 @@
       helix.asPrimary
       java
       jetbrains
-      kanata
       kdeconnect
+      keyring
       kubernetes
       locale
       location
@@ -52,9 +49,7 @@
       noctalia.plugins
       noctalia.twoFactor
       office
-      openssh-hardened
       pipewire
-      plymouth
       pointer-cursor
       playerctl
       podman-desktop
@@ -93,8 +88,6 @@
       xdg.portal.config.common.default = ["gtk"];
     };
 
-    os = {
-      hardware.enableRedistributableFirmware = true;
-    };
+    nixos.hardware.enableRedistributableFirmware = true;
   };
 }
