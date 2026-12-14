@@ -65,14 +65,13 @@
       lib,
       ...
     }: let
-      inherit (lib) getExe' mkForce;
+      inherit (lib) getExe';
     in {
       boot.zfs.package = config.boot.kernelPackages.zfs_cachyos;
       fonts.fontconfig.enable = true;
 
       services = {
         displayManager.defaultSession = "niri";
-        gnome.gnome-keyring.enable = mkForce false;
         greetd.settings.initial_session = {
           user = "niksos";
           command = getExe' config.programs.niri.package "niri-session";
@@ -86,12 +85,9 @@
 
     homeManager = {
       assets,
-      lib,
       pkgs,
       ...
-    }: let
-      inherit (lib) mkForce;
-    in {
+    }: {
       theme = {
         flavor = "mocha";
         accent = "blue";
@@ -99,8 +95,8 @@
       };
 
       programs.noctalia.settings.lockscreen = {
-        allow_empty_password = mkForce true;
-        fingerprint = mkForce false;
+        allow_empty_password = true;
+        fingerprint = false;
       };
 
       xdg.portal = {
