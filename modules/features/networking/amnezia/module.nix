@@ -3,22 +3,27 @@
 in {
   den.aspects.amnezia = {
     provides.scratchpad = {
-      desktopRules.window = [
-        {
-          matches = [{title = "AmneziaVPN";}];
-          floating = true;
-          private = true;
-        }
-      ];
       includes = [den.aspects.amnezia];
-      desktopBinds."Mod+Ctrl+A" =
-        mkScratchpadBind {
-          field = "title";
-          value = "AmneziaVPN";
-        } {
-          description = "Toggle anti RKN software";
-          command = ["AmneziaVPN"];
+
+      desktop = {
+        window_rules = [
+          {
+            matches = [{title = "AmneziaVPN";}];
+            floating = true;
+            private = true;
+          }
+        ];
+        binds = {
+          "Mod+Ctrl+A" =
+            mkScratchpadBind {
+              field = "title";
+              value = "AmneziaVPN";
+            } {
+              description = "Toggle anti RKN software";
+              command = ["AmneziaVPN"];
+            };
         };
+      };
     };
 
     os = {pkgs, ...}: {

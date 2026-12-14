@@ -1,11 +1,13 @@
 {
   den.aspects.seahorse = {
-    desktopRules.window = [
-      {
-        matches = [{appId = "org.gnome.seahorse.*";}];
-        private = true;
-      }
-    ];
+    desktop = {
+      window_rules = [
+        {
+          matches = [{appId = "org.gnome.seahorse.*";}];
+          private = true;
+        }
+      ];
+    };
 
     os = {
       programs.seahorse.enable = true;

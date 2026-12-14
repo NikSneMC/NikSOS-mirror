@@ -44,7 +44,7 @@
       spawn "${script}";
 
     portable =
-      config.niksos.resolvedDesktopBinds
+      config.niksos.desktop.resolvedBinds
       |> mapAttrs (_: {
         description,
         command,

@@ -1,12 +1,14 @@
 {
   den.aspects.jetbrains = {
-    desktopRules.window = [
-      {
-        matches = [{appId = "jetbrains-.*";}];
-        workspace = 1;
-        maximized = true;
-      }
-    ];
+    desktop = {
+      window_rules = [
+        {
+          matches = [{appId = "jetbrains-.*";}];
+          workspace = 1;
+          maximized = true;
+        }
+      ];
+    };
 
     os = {
       nixpkgs.config.jetbrains.vmopts = ''

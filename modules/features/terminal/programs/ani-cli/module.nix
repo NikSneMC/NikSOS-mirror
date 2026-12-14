@@ -1,8 +1,12 @@
 {
   den.aspects.ani-cli = {
-    desktopBinds."Mod+Shift+W" = {
-      description = "Launch ani-cli";
-      command = ["ani-cli"];
+    desktop = {
+      binds = {
+        "Mod+Shift+W" = {
+          description = "Launch ani-cli";
+          command = ["ani-cli"];
+        };
+      };
     };
 
     provides = {

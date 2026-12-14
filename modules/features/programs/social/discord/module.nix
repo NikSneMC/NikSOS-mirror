@@ -40,27 +40,30 @@ in {
     };
 
     aspects.discord-client = {
-      desktopRules.window = [
-        {
-          capability.name = "discordClient";
-          workspace = 4;
-          private = true;
-        }
-      ];
+      desktop = {
+        window_rules = [
+          {
+            capability.name = "discordClient";
+            workspace = 4;
+            private = true;
+          }
+        ];
 
-      xdgApps.capabilities.discordClient = ["x-scheme-handler/discord"];
-      desktopBinds = {
-        "Mod+D" = {
-          description = "Launch primary Discord client";
-          command.capability = "discordClient";
-        };
-        "Mod+Shift+D" = {
-          description = "Launch secondary Discord client";
-          command.capability = "discordClient";
-          command.role = "secondary";
-          optional = true;
+        binds = {
+          "Mod+D" = {
+            description = "Launch primary Discord client";
+            command.capability = "discordClient";
+          };
+          "Mod+Shift+D" = {
+            description = "Launch secondary Discord client";
+            command.capability = "discordClient";
+            command.role = "secondary";
+            optional = true;
+          };
         };
       };
+
+      xdgApps.capabilities.discordClient = ["x-scheme-handler/discord"];
 
       homeManager = {config, ...}: let
         inherit (config.theme) flavor accent;

@@ -10,17 +10,21 @@
   };
 
   den.aspects.spicetify = {
-    desktopRules.window = [
-      {
-        matches = [{appId = "spotify";}];
-        workspace = 2;
-        private = true;
-      }
-    ];
+    desktop = {
+      window_rules = [
+        {
+          matches = [{appId = "spotify";}];
+          workspace = 2;
+          private = true;
+        }
+      ];
 
-    desktopBinds."Mod+Shift+P" = {
-      description = "Launch music player";
-      command = ["spotify"];
+      binds = {
+        "Mod+Shift+P" = {
+          description = "Launch music player";
+          command = ["spotify"];
+        };
+      };
     };
 
     homeManager = {

@@ -24,17 +24,19 @@ in {
     };
 
     aspects.terminal-emulator = {
-      desktopRules.window = [
-        {
-          capability.name = "terminalEmulator";
-          blur = true;
-        }
-      ];
+      desktop = {
+        window_rules = [
+          {
+            capability.name = "terminalEmulator";
+            blur = true;
+          }
+        ];
 
-      desktopBinds = {
-        "Mod+T" = {
-          description = "Launch terminal";
-          command = ["xdg-terminal-exec"];
+        binds = {
+          "Mod+T" = {
+            description = "Launch terminal";
+            command = ["xdg-terminal-exec"];
+          };
         };
       };
       homeManager = {config, ...}: let

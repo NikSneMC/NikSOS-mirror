@@ -41,29 +41,32 @@ in {
     };
 
     aspects.browser = {
-      desktopRules.window = [
-        {
-          capability = {
-            name = "browser";
-            scope = "primary";
-          };
-          workspace = 2;
-        }
-      ];
+      desktop = {
+        window_rules = [
+          {
+            capability = {
+              name = "browser";
+              scope = "primary";
+            };
+            workspace = 2;
+          }
+        ];
 
-      xdgApps.capabilities.browser = mimeTypes;
-      desktopBinds = {
-        "Mod+B" = {
-          description = "Launch primary browser";
-          command.capability = "browser";
-        };
-        "Mod+Shift+B" = {
-          description = "Launch secondary browser";
-          command.capability = "browser";
-          command.role = "secondary";
-          optional = true;
+        binds = {
+          "Mod+B" = {
+            description = "Launch primary browser";
+            command.capability = "browser";
+          };
+          "Mod+Shift+B" = {
+            description = "Launch secondary browser";
+            command.capability = "browser";
+            command.role = "secondary";
+            optional = true;
+          };
         };
       };
+
+      xdgApps.capabilities.browser = mimeTypes;
 
       homeManager = {config, ...}: let
         inherit (config.niksos) browser;

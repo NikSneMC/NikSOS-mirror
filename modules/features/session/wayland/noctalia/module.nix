@@ -20,18 +20,20 @@
   };
 
   den.aspects.noctalia = {
-    desktopRules.layer = [
-      {
-        namespaces = ["^noctalia-backdrop"];
-        backdrop = true;
-      }
-      {
-        namespaces = ["noctalia-notification" "noctalia-panel"];
-        private = true;
-      }
-    ];
+    desktop = {
+      layer_rules = [
+        {
+          namespaces = ["^noctalia-backdrop"];
+          backdrop = true;
+        }
+        {
+          namespaces = ["noctalia-notification" "noctalia-panel"];
+          private = true;
+        }
+      ];
 
-    desktopBinds = import ./binds.nix;
+      binds = import ./binds.nix;
+    };
 
     provides = {
       plugins = {
@@ -44,9 +46,13 @@
       twoFactor = {
         includes = [den.aspects.noctalia];
         homeManager.imports = [./launcher/2fa.nix];
-        desktopBinds."Mod+Shift+A" = {
-          description = "Open 2fa menu";
-          command = ["noctalia" "msg" "panel-toggle" "launcher" "/2fa "];
+        desktop = {
+          binds = {
+            "Mod+Shift+A" = {
+              description = "Open 2fa menu";
+              command = ["noctalia" "msg" "panel-toggle" "launcher" "/2fa "];
+            };
+          };
         };
       };
     };

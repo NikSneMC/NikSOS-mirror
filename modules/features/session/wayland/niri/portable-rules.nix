@@ -5,7 +5,8 @@
 }: let
   inherit (builtins) attrValues;
   inherit (lib) escapeRegex filterAttrs mkAfter optionalAttrs;
-  inherit (config.niksos.desktopRules) window layer;
+  window = config.niksos.desktop.window_rules;
+  layer = config.niksos.desktop.layer_rules;
   matchesFor = rule: let
     inherit (rule) matches capability;
     providers = config.niksos.${capability.name};

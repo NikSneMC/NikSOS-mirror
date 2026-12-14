@@ -1,11 +1,13 @@
 {den, ...}: {
   den.aspects.zed = den.lib.niksos.editor.provider "zed" {
-    desktopRules.window = [
-      {
-        matches = [{appId = "dev.zed.*";}];
-        workspace = 1;
-      }
-    ];
+    desktop = {
+      window_rules = [
+        {
+          matches = [{appId = "dev.zed.*";}];
+          workspace = 1;
+        }
+      ];
+    };
 
     homeManager = {pkgs, ...}: {
       imports = [

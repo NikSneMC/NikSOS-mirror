@@ -1,11 +1,13 @@
 {
   den.aspects.kdeconnect = {
-    desktopRules.window = [
-      {
-        matches = [{appId = "org.kde.kdeconnect.*";}];
-        private = true;
-      }
-    ];
+    desktop = {
+      window_rules = [
+        {
+          matches = [{appId = "org.kde.kdeconnect.*";}];
+          private = true;
+        }
+      ];
+    };
 
     os = {
       programs.kdeconnect.enable = true;
