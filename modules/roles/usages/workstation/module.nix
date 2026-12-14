@@ -90,7 +90,6 @@
     ];
 
     homeManager = {
-      imports = [./niri-rules.nix];
       xdg.portal.config.common.default = ["gtk"];
     };
 

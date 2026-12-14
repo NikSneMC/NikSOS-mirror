@@ -1,5 +1,13 @@
 {
   den.aspects.matrix = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "Element";}];
+        workspace = 4;
+        private = true;
+      }
+    ];
+
     homeManager = {
       programs.element-desktop = {
         enable = true;

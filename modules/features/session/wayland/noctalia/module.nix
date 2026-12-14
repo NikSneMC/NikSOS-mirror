@@ -20,6 +20,17 @@
   };
 
   den.aspects.noctalia = {
+    desktopRules.layer = [
+      {
+        namespaces = ["^noctalia-backdrop"];
+        backdrop = true;
+      }
+      {
+        namespaces = ["noctalia-notification" "noctalia-panel"];
+        private = true;
+      }
+    ];
+
     desktopBinds = import ./binds.nix;
 
     provides = {

@@ -1,5 +1,17 @@
 {
   den.aspects.minecraft = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "org.prismlauncher.PrismLauncher";}];
+        workspace = 5;
+      }
+      {
+        matches = [{appId = "com.mojang.*";} {appId = "Minecraft.*";}];
+        workspace = 5;
+        fullscreen = true;
+      }
+    ];
+
     os = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         libGL

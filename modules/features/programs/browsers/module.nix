@@ -41,6 +41,16 @@ in {
     };
 
     aspects.browser = {
+      desktopRules.window = [
+        {
+          capability = {
+            name = "browser";
+            scope = "primary";
+          };
+          workspace = 2;
+        }
+      ];
+
       xdgApps.capabilities.browser = mimeTypes;
       desktopBinds = {
         "Mod+B" = {

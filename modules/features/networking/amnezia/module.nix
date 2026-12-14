@@ -3,6 +3,13 @@
 in {
   den.aspects.amnezia = {
     provides.scratchpad = {
+      desktopRules.window = [
+        {
+          matches = [{title = "AmneziaVPN";}];
+          floating = true;
+          private = true;
+        }
+      ];
       includes = [den.aspects.amnezia];
       desktopBinds."Mod+Ctrl+A" =
         mkScratchpadBind {

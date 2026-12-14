@@ -24,6 +24,13 @@ in {
     };
 
     aspects.terminal-emulator = {
+      desktopRules.window = [
+        {
+          capability.name = "terminalEmulator";
+          blur = true;
+        }
+      ];
+
       desktopBinds = {
         "Mod+T" = {
           description = "Launch terminal";

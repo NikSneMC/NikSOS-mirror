@@ -40,6 +40,14 @@ in {
     };
 
     aspects.discord-client = {
+      desktopRules.window = [
+        {
+          capability.name = "discordClient";
+          workspace = 4;
+          private = true;
+        }
+      ];
+
       xdgApps.capabilities.discordClient = ["x-scheme-handler/discord"];
       desktopBinds = {
         "Mod+D" = {

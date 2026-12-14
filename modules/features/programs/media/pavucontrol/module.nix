@@ -2,6 +2,14 @@
   inherit (den.lib.niksos) mkScratchpadBind;
 in {
   den.aspects.pavucontrol = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "org.pulseaudio.pavucontrol";}];
+        floating = true;
+        private = true;
+      }
+    ];
+
     desktopBinds."Mod+Ctrl+V" =
       mkScratchpadBind {
         field = "appId";

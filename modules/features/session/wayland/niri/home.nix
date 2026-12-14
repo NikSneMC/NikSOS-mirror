@@ -3,6 +3,7 @@
     ./input.nix
     ./layout.nix
     ./rules.nix
+    ./portable-rules.nix
   ];
 
   programs.niri.settings = {

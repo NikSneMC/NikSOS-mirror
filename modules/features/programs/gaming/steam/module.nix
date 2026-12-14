@@ -1,5 +1,21 @@
 {
   den.aspects.steam = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "steam.*";}];
+        workspace = 5;
+      }
+      {
+        matches = [{appId = "^steam$";}];
+        private = true;
+      }
+      {
+        matches = [{appId = "factorio";} {appId = "mono";} {appId = "Terraria.bin.*";} {appId = "steam_app_.*";}];
+        workspace = 5;
+        fullscreen = true;
+      }
+    ];
+
     os = {pkgs, ...}: {
       programs.steam = {
         enable = true;

@@ -1,5 +1,12 @@
 {
   den.aspects.t3code = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "t3code";}];
+        workspace = 1;
+      }
+    ];
+
     desktopBinds."Mod+Shift+V" = {
       description = "Launch vibecode app";
       command = ["t3code"];

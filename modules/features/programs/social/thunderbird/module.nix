@@ -1,5 +1,13 @@
 {
   den.aspects.thunderbird = {
+    desktopRules.window = [
+      {
+        matches = [{appId = "thunderbird";}];
+        workspace = 4;
+        private = true;
+      }
+    ];
+
     desktopBinds."Mod+Shift+M" = {
       description = "Launch mail client";
       command = ["thunderbird"];
