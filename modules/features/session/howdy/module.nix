@@ -1,37 +1,46 @@
 {
-  den.aspects.howdy = {
-    os = {
-      services = {
-        howdy = {
-          enable = true;
-          settings = {
-            core = {
-              abort_if_ssh = true;
-              abort_if_lid_closed = true;
-            };
-          };
-        };
+  den.aspects.howdy.os = {
+    config,
+    pkgs,
+    lib,
+    ...
+  }: let
+    inherit (lib) mkForce;
+  in {
+    services = {
+      howdy = {
+        enable = true;
+        control = "sufficient";
 
-        linux-enable-ir-emitter.enable = true;
+        package = pkgs.howdy.overrideAttrs (old: {
+          # FIXME: Noctalia's PAM helper reserves stdout
+          # for its binary protocol.
+          postPatch =
+            (old.postPatch or "")
+            + ''
+              substituteInPlace howdy/src/compare.py \
+                --replace-fail 'import os' \
+                  $'import os\nos.dup2(2, 1)'
+            '';
+        });
       };
 
-      security.pam = {
-        howdy.enable = false;
+      linux-enable-ir-emitter.enable = true;
+    };
 
-        services = {
-          login.howdy = {
-            enable = true;
-            control = "sufficient";
-          };
-          greetd.howdy = {
-            enable = true;
-            control = "sufficient";
-          };
-          sudo.howdy = {
-            enable = true;
-            control = "sufficient";
-          };
+    security.pam = {
+      howdy.enable = false;
+
+      services = {
+        login = {
+          allowNullPassword = mkForce false;
+          howdy.enable = true;
+
+          rules.auth.howdy.order =
+            config.security.pam.services.login.rules.auth.unix.order + 1;
         };
+
+        sudo.howdy.enable = true;
       };
     };
   };
