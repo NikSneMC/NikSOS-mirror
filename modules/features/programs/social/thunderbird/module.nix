@@ -1,4 +1,6 @@
-{
+{den, ...}: let
+  inherit (den.lib.niksos) argv;
+in {
   den.aspects.thunderbird = {
     desktop = {
       window_rules = [
@@ -12,7 +14,7 @@
       binds = {
         "Mod+Shift+M" = {
           description = "Launch mail client";
-          command = ["thunderbird"];
+          command = argv "thunderbird";
         };
       };
     };

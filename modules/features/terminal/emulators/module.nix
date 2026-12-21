@@ -4,7 +4,7 @@
   ...
 }: let
   inherit (lib) head mkOption optionalAttrs types unique;
-  inherit (den.lib.niksos) mkProgramCapability rankedProviders;
+  inherit (den.lib.niksos) argv mkProgramCapability rankedProviders;
 in {
   den = {
     lib.niksos.terminalEmulator = mkProgramCapability {
@@ -35,7 +35,7 @@ in {
         binds = {
           "Mod+T" = {
             description = "Launch terminal";
-            command = ["xdg-terminal-exec"];
+            command = argv "xdg-terminal-exec";
           };
         };
       };

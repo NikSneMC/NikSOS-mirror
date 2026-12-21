@@ -2,7 +2,9 @@
   den,
   inputs,
   ...
-}: {
+}: let
+  inherit (den.lib.niksos) argv;
+in {
   flake-file.inputs = {
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
@@ -32,16 +34,15 @@
         }
       ];
 
-      binds = import ./binds.nix;
+      binds = import ./binds.nix {inherit argv;};
     };
 
     provides = {
       plugins = {
-        includes = [den.aspects.noctalia];
-        homeManager = {
-          imports = [./plugins.nix];
-          niksos.noctalia.pluginWidgets = true;
-        };
+        includes = with den.aspects; [
+          noctalia
+          noctalia-plugins
+        ];
       };
       twoFactor = {
         includes = [den.aspects.noctalia];
@@ -50,7 +51,7 @@
           binds = {
             "Mod+Shift+A" = {
               description = "Open 2fa menu";
-              command = ["noctalia" "msg" "panel-toggle" "launcher" "/2fa "];
+              command = argv "noctalia" "msg" "panel-toggle" "launcher" "/2fa ";
             };
           };
         };

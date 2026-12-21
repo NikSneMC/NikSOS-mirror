@@ -1,5 +1,5 @@
 {den, ...}: let
-  inherit (den.lib.niksos) mkScratchpadBind;
+  inherit (den.lib.niksos) argv mkScratchpadBind;
 in {
   den.aspects.pavucontrol = {
     desktop = {
@@ -18,7 +18,7 @@ in {
             value = "org.pulseaudio.pavucontrol";
           } {
             description = "Toggle volume menu";
-            command = ["pavucontrol"];
+            command = argv "pavucontrol";
           };
       };
     };

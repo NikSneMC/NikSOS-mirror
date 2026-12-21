@@ -1,4 +1,10 @@
-{inputs, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: let
+  inherit (den.lib.niksos) argv;
+in {
   flake-file.inputs = {
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -22,7 +28,7 @@
       binds = {
         "Mod+Shift+P" = {
           description = "Launch music player";
-          command = ["spotify"];
+          command = argv "spotify";
         };
       };
     };

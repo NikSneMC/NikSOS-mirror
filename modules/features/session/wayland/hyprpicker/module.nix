@@ -1,10 +1,12 @@
-{
+{den, ...}: let
+  inherit (den.lib.niksos) argv;
+in {
   den.aspects.hyprpicker = {
     desktop = {
       binds = {
         "Mod+Shift+C" = {
           description = "Launch color picker";
-          command = ["hyprpicker" "--autocopy" "--notify" "--lowercase-hex"];
+          command = argv "hyprpicker" "--autocopy" "--notify" "--lowercase-hex";
         };
       };
     };

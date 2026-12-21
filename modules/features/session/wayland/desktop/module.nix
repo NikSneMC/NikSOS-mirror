@@ -4,9 +4,15 @@
   ...
 }: let
   inherit (builtins) isList mapAttrs;
-  inherit (lib) any filterAttrs mkOption types;
-  inherit (lib.types) attrsOf bool either enum listOf nonEmptyListOf nonEmptyStr nullOr submodule uniq;
+  inherit (lib) any filterAttrs mkOption toList types;
+  inherit (lib.types) addCheck attrs attrsOf bool coercedTo either enum listOf nonEmptyListOf nonEmptyStr nullOr submodule uniq;
   inherit (lib.types.ints) unsigned;
+
+  argv = {
+    __argv = [];
+    __functor = self: arg: self // {__argv = self.__argv ++ toList arg;};
+  };
+  commandArgs = coercedTo (addCheck attrs (value: value ? __argv && value ? __functor)) (value: value.__argv) (nonEmptyListOf nonEmptyStr);
 
   behavior = {
     scratchpad = mkOption {
@@ -63,7 +69,10 @@
     path = ["niksos" "desktop"];
   };
 in {
-  den.lib.niksos.mkScratchpadBind = match: bind: bind // {scratchpad = match;};
+  den.lib.niksos = {
+    inherit argv;
+    mkScratchpadBind = match: bind: bind // {scratchpad = match;};
+  };
 
   den.classes.desktop.description = "Component-owned desktop bindings and rules";
 
@@ -91,8 +100,8 @@ in {
                     // {
                       description = mkOption {type = nonEmptyStr;};
                       command = mkOption {
-                        description = "Argument vector or a selected program capability to launch.";
-                        type = either (nonEmptyListOf nonEmptyStr) (submodule {
+                        description = "Argument vector, optionally built with den.lib.niksos.argv, or a selected program capability to launch.";
+                        type = either commandArgs (submodule {
                           options = {
                             capability = mkOption {type = nonEmptyStr;};
                             role = mkOption {

@@ -1,5 +1,5 @@
 {den, ...}: let
-  inherit (den.lib.niksos) mkScratchpadBind;
+  inherit (den.lib.niksos) argv mkScratchpadBind;
 in {
   den.aspects.nwg-displays = {
     desktop = {
@@ -16,7 +16,7 @@ in {
             value = "nwg-displays";
           } {
             description = "Toggle monitor configuration menu";
-            command = ["nwg-displays"];
+            command = argv "nwg-displays";
           };
       };
     };

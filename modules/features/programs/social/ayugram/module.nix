@@ -1,4 +1,6 @@
-{
+{den, ...}: let
+  inherit (den.lib.niksos) argv;
+in {
   den.aspects.ayugram = {
     desktop = {
       window_rules = [
@@ -21,7 +23,7 @@
       binds = {
         "Mod+Shift+T" = {
           description = "Launch Telegram";
-          command = ["AyuGram"];
+          command = argv "AyuGram";
         };
       };
     };

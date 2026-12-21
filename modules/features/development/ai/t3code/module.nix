@@ -1,4 +1,6 @@
-{
+{den, ...}: let
+  inherit (den.lib.niksos) argv;
+in {
   den.aspects.t3code = {
     desktop = {
       window_rules = [
@@ -11,7 +13,7 @@
       binds = {
         "Mod+Shift+V" = {
           description = "Launch vibecode app";
-          command = ["t3code"];
+          command = argv "t3code";
         };
       };
     };

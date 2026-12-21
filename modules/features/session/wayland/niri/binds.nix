@@ -18,7 +18,6 @@
         then merged // bindings
         else throw "Conflicting Niri bindings: ${concatStringsSep ", " conflicts}") {};
 
-      fish = spawn "fish" "-c";
       scratchpadAction = {
         field,
         value,
@@ -72,7 +71,7 @@
           {
             "Mod+Ctrl+K" = {
               desc = "Enter the `kill mode`";
-              action = fish "pkill -9 -P $(niri msg -j pick-window | jaq .pid)";
+              action = spawn "fish" "-c" "pkill -9 -P $(niri msg -j pick-window | jaq .pid)";
             };
             "Mod+Ctrl+Alt+Shift+E" = {
               desc = "Exit niri";
@@ -132,12 +131,6 @@
             };
           }
 
-          {
-            "Mod+Ctrl+P" = {
-              desc = "Toggle airplane mode";
-              action = fish "toggle_airplane_mode";
-            };
-          }
           {
             "Mod+K" = {
               desc = "Focus the window above";

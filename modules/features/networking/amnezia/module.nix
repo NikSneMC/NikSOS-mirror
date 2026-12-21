@@ -3,7 +3,7 @@
   inputs,
   ...
 }: let
-  inherit (den.lib.niksos) mkScratchpadBind;
+  inherit (den.lib.niksos) argv mkScratchpadBind;
 in {
   den.aspects.amnezia = {
     provides.scratchpad = {
@@ -24,7 +24,7 @@ in {
               value = "AmneziaVPN";
             } {
               description = "Toggle anti RKN software";
-              command = ["AmneziaVPN"];
+              command = argv "AmneziaVPN";
             };
         };
       };

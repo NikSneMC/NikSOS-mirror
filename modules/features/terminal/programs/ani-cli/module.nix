@@ -1,10 +1,12 @@
-{
+{den, ...}: let
+  inherit (den.lib.niksos) argv;
+in {
   den.aspects.ani-cli = {
     desktop = {
       binds = {
         "Mod+Shift+W" = {
           description = "Launch ani-cli";
-          command = ["ani-cli"];
+          command = argv "ani-cli";
         };
       };
     };
