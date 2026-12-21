@@ -43,6 +43,10 @@
       url = "github:numtide/flake-utils";
       inputs.systems.follows = "systems";
     };
+    freesmlauncher = {
+      url = "github:ndfined-crp/freesmlauncher-nix";
+      inputs.nixpkgs-darwin.follows = "";
+    };
     fuerteboote = {
       url = "github:hugoallaine/fuerteboote";
       inputs.nixpkgs.follows = "nixpkgs";

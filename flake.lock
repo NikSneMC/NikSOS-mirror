@@ -200,6 +200,26 @@
         "type": "github"
       }
     },
+    "freesmlauncher": {
+      "inputs": {
+        "libnbtplusplus": "libnbtplusplus",
+        "nixpkgs": "nixpkgs_2",
+        "nixpkgs-darwin": []
+      },
+      "locked": {
+        "lastModified": 1797744588,
+        "narHash": "sha256-C/Pf5+EwrQnEsko2I6YWE56ImFYTj7n1f8fFXtrE5tQ=",
+        "owner": "ndfined-crp",
+        "repo": "freesmlauncher-nix",
+        "rev": "4c16c0aaaff6c2477dd598202009541ea9d6bce1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ndfined-crp",
+        "repo": "freesmlauncher-nix",
+        "type": "github"
+      }
+    },
     "fuerteboote": {
       "inputs": {
         "nixpkgs": [
@@ -231,7 +251,7 @@
         "naersk": [
           "naersk"
         ],
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "systems": [
           "systems"
         ]
@@ -348,9 +368,26 @@
         "type": "github"
       }
     },
+    "libnbtplusplus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772016279,
+        "narHash": "sha256-7itkptyjoRcXfGLwg1/jxajetZ3a4mDc66+w4X6yW8s=",
+        "owner": "FreesmTeam",
+        "repo": "libnbtplusplus",
+        "rev": "687e43031df0dc641984b4256bcca50d5b3f7de3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "FreesmTeam",
+        "repo": "libnbtplusplus",
+        "rev": "687e43031df0dc641984b4256bcca50d5b3f7de3",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1797048046,
