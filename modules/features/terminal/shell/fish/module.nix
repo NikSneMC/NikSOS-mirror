@@ -17,10 +17,6 @@
     };
 
     homeManager = {
-      imports = [
-        ./functions
-      ];
-
       programs.fish = {
         enable = true;
         shellInit =
