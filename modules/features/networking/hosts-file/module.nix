@@ -1,6 +1,6 @@
 {
   den.aspects.hosts-file = {
-    os = {
+    nixos = {
       config,
       lib,
       ...

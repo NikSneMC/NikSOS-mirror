@@ -1,5 +1,9 @@
-{
+{inputs, ...}: {
   den.aspects.nix-settings = {
+    systemManager = {
+      imports = ["${inputs.system-manager.inputs.nixpkgs}/nixos/modules/programs/git.nix"];
+    };
+
     os = {
       config,
       lib,
@@ -7,9 +11,9 @@
       ...
     }: let
       inherit (builtins) toJSON;
-      inherit (lib) mkDefault;
+      inherit (lib) mkDefault mkIf;
     in {
-      environment.systemPackages = [pkgs.git];
+      programs.git.enable = true;
 
       nix = {
         package = pkgs.lixPackageSets.stable.lix;
@@ -71,7 +75,7 @@
         };
       };
 
-      systemd.services.nix-gc = {
+      systemd.services.nix-gc = mkIf config.nix.enable {
         unitConfig.ConditionACPower = true;
       };
     };

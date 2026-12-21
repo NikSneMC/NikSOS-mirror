@@ -1,8 +1,10 @@
 {
   den.aspects.ddcutil = {
-    os = {pkgs, ...}: {
+    nixos = {
       hardware.i2c.enable = true;
+    };
 
+    os = {pkgs, ...}: {
       environment.systemPackages = [pkgs.ddcutil];
     };
   };

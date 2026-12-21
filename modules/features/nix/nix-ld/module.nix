@@ -1,6 +1,6 @@
 {
   den.aspects.nix-ld = {
-    os = {
+    nixos = {
       programs.nix-ld.enable = true;
     };
   };

@@ -1,8 +1,11 @@
 {
   config,
   inputs,
+  lib,
   ...
-}: {
+}: let
+  inherit (lib) mkDefault;
+in {
   imports = [
     inputs.noctalia.homeModules.default
     ./launcher
@@ -115,8 +118,8 @@
       location.auto_locate = true;
       lockscreen = {
         enabled = true;
-        allow_empty_password = false;
-        fingerprint = true;
+        allow_empty_password = mkDefault false;
+        fingerprint = mkDefault false;
         lock_before_suspend = true;
         blurred_desktop = false;
         wallpaper = config.theme.wallpaper;

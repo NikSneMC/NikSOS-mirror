@@ -1,6 +1,14 @@
-{
+{lib, ...}: let
+  inherit (lib) toSentenceCase;
+in {
   den.aspects.pointer-cursor = {
-    os = {
+    systemManager = {config, ...}: let
+      inherit (config.catppuccin) flavor accent sources;
+    in {
+      environment.systemPackages = [sources.cursors."${flavor}${toSentenceCase accent}"];
+    };
+
+    nixos = {
       catppuccin.cursors.enable = true;
     };
 

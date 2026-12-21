@@ -8,6 +8,12 @@
   inherit (lib) filterAttrs genAttrs mkIf mkOption unique zipAttrsWith;
   inherit (lib.types) attrsOf listOf nonEmptyStr submodule;
   inherit (den.lib.niksos) mkMimeDefaults mkProgramCapability rankedProviders;
+
+  route = den.lib.policy.route {
+    fromClass = "xdgApps";
+    intoClass = "homeManager";
+    path = ["niksos" "xdgApps"];
+  };
 in {
   den.lib.niksos.mkMimeDefaults = mimeTypes: capability: let
     ranked = rankedProviders capability;
@@ -49,14 +55,14 @@ in {
   den.classes.xdgApps.description = "Desktop application and MIME handler contributions";
 
   den.policies.xdg-apps-to-home-manager = {user, ...}:
-    lib.optional (builtins.elem "homeManager" user.classes) (den.lib.policy.route {
-      fromClass = "xdgApps";
-      intoClass = "homeManager";
-      path = ["niksos" "xdgApps"];
-    });
+    lib.optional (builtins.elem "homeManager" user.classes) route;
+
+  den.policies.xdg-apps-to-standalone-home = {home, ...}:
+    lib.optional (home.class == "homeManager") route;
 
   den.default.includes = [
     den.policies.xdg-apps-to-home-manager
+    den.policies.xdg-apps-to-standalone-home
     {
       homeManager = {config, ...}: let
         inherit (config.niksos.xdgApps) capabilities addedAssociations;

@@ -88,6 +88,8 @@
       xdg.portal.config.common.default = ["gtk"];
     };
 
-    nixos.hardware.enableRedistributableFirmware = true;
+    nixos = {
+      hardware.enableRedistributableFirmware = true;
+    };
   };
 }

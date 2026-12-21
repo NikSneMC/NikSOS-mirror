@@ -7,7 +7,9 @@ in {
   den.aspects.mpv = den.lib.niksos.videoPlayer.provider "mpv" {
     provides.audio = den.lib.niksos.audioPlayer.providerAt ["mpv" "audio"] "mpv" {
       includes = [den.aspects.mpv];
-      homeManager.niksos.audioPlayer.providers.mpv = metadata;
+      homeManager = {
+        niksos.audioPlayer.providers.mpv = metadata;
+      };
     };
 
     homeManager = {pkgs, ...}: {

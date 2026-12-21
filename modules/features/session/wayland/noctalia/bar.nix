@@ -93,10 +93,7 @@ in {
           type = "thepunkoff/pomodoro:widget";
         };
         catwalk = {
-          type = "dotnetrob/cat:cat";
-          show_cpu_percent = true;
-          cat_color = "on_surface";
-          cat_color_mode = "custom";
+          type = "mhdomer/kumacat:kumacat";
         };
         bongo_cat = {
           type = "noctalia/bongocat:cat";

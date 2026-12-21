@@ -1,5 +1,12 @@
-{
+{inputs, ...}: {
   den.aspects.documentation = {
+    systemManager = {
+      imports = [
+        "${inputs.system-manager.inputs.nixpkgs}/nixos/modules/misc/documentation.nix"
+        ../../../den/system-manager/documentation.nix
+      ];
+    };
+
     os = {
       documentation = {
         doc.enable = false;

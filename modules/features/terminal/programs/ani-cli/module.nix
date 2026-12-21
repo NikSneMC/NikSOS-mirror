@@ -10,7 +10,11 @@
     };
 
     provides = {
-      noctalia-menu.homeManager.programs.ani-cli.useNoctaliaMenu = true;
+      noctalia-menu = {
+        homeManager = {
+          programs.ani-cli.useNoctaliaMenu = true;
+        };
+      };
     };
 
     homeManager = {

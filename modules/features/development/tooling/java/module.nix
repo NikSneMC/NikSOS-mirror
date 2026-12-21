@@ -1,5 +1,9 @@
-{
+{inputs, ...}: {
   den.aspects.java = {
+    systemManager = {
+      imports = ["${inputs.system-manager.inputs.nixpkgs}/nixos/modules/programs/java.nix"];
+    };
+
     os = {pkgs, ...}: {
       programs.java = {
         enable = true;

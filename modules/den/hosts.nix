@@ -1,5 +1,7 @@
 {
   x86_64-linux = {
+    kaseijin.class = "systemManager";
+
     mukuchi.role = "live-iso";
 
     oshaberi.role = "live-iso";

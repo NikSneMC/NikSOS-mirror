@@ -19,7 +19,9 @@ in {
 
     provides.archive = den.lib.niksos.archiveHandler.providerAt ["luciole" "archive"] "luciole" {
       includes = [den.aspects.luciole];
-      homeManager.niksos.archiveHandler.providers.luciole = metadata;
+      homeManager = {
+        niksos.archiveHandler.providers.luciole = metadata;
+      };
     };
 
     provides.fileChooser = den.lib.niksos.fileChooserPortal.providerAt ["luciole" "fileChooser"] "luciole" {

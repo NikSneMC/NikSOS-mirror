@@ -1,8 +1,10 @@
 {
   den.aspects.locale = {
-    os = {lib, ...}: let
-      inherit (lib) mkDefault;
-    in {
+    systemManager = {
+      imports = [../../../den/system-manager/locale.nix];
+    };
+
+    os = {
       i18n = {
         supportedLocales = [
           "en_US.UTF-8/UTF-8"
@@ -23,7 +25,11 @@
           LC_TIME = "en_GB.UTF-8";
         };
       };
+    };
 
+    nixos = {lib, ...}: let
+      inherit (lib) mkDefault;
+    in {
       time.timeZone = mkDefault "Europe/Moscow";
     };
   };

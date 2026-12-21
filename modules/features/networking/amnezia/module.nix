@@ -1,4 +1,8 @@
-{den, ...}: let
+{
+  den,
+  inputs,
+  ...
+}: let
   inherit (den.lib.niksos) mkScratchpadBind;
 in {
   den.aspects.amnezia = {
@@ -23,6 +27,14 @@ in {
               command = ["AmneziaVPN"];
             };
         };
+      };
+    };
+
+    systemManager = {
+      imports = ["${inputs.system-manager.inputs.nixpkgs}/nixos/modules/programs/amnezia-vpn.nix"];
+      systemd.services.AmneziaVPN = {
+        after = ["niksos-resolved.service"];
+        requires = ["niksos-resolved.service"];
       };
     };
 

@@ -7,6 +7,13 @@
   };
 
   den.aspects.comma = {
+    systemManager = {
+      imports = with inputs.system-manager.inputs; [
+        "${nixpkgs}/nixos/modules/programs/command-not-found/command-not-found.nix"
+        "${nixpkgs}/nixos/modules/programs/nix-index.nix"
+      ];
+    };
+
     os = {
       imports = [inputs.nix-index-database.nixosModules.default];
 

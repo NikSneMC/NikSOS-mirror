@@ -21,9 +21,11 @@
         };
       };
 
-      homeManager.programs.zellij.settings = {
-        web_server = true;
-        web_sharing = "on";
+      homeManager = {
+        programs.zellij.settings = {
+          web_server = true;
+          web_sharing = "on";
+        };
       };
     };
 

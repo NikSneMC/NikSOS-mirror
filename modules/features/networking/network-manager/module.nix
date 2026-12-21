@@ -1,6 +1,6 @@
 {
   den.aspects.network-manager = {
-    os = {
+    nixos = {
       networking.networkmanager = {
         enable = true;
         dns = "systemd-resolved";
@@ -10,7 +10,7 @@
     };
 
     provides = {
-      no-wait-online.os = {
+      no-wait-online.nixos = {
         systemd.services.NetworkManager-wait-online.enable = false;
       };
     };

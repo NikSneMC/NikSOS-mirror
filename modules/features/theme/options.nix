@@ -3,7 +3,7 @@
   lib,
   ...
 }: let
-  inherit (lib) literalExpression mkDefault mkOption types;
+  inherit (lib) literalExpression mkOption types;
 in {
   options.theme = {
     flavor = mkOption {
@@ -61,7 +61,6 @@ in {
   config.catppuccin = {
     enable = true;
     autoEnable = true;
-    cursors.enable = mkDefault false;
     inherit (config.theme) flavor accent;
   };
 }

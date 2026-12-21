@@ -8,34 +8,36 @@
   inherit (lib) filterAttrs hasPrefix removePrefix mapAttrsToList;
 in {
   home.packages = with pkgs; [
-    qrencode
+    fzf
     grim
+    qrencode
     slurp
-    tesseract
     speedtest-cli
+    tesseract
   ];
 
   programs.noctalia.settings = {
     plugins = {
       auto_update = "none";
       enabled = [
+        "aristides/udiskie"
         "cleboost/anilist"
-        "dotnetrob/cat"
-        "noctalia/bongocat"
-        "nightwatch75/file-search"
-        "noctalia/kaomoji"
-        "noctalia/notes"
-        "thepunkoff/pomodoro"
-        "whyoolw/sharednd"
-        "nightwatch75/todo"
-        "noctalia/translator"
+        "fel/ocr"
+        "fisherman/mathsym"
         "icefish/phone-connect"
         "kjvdven/case-convert"
-        "fel/ocr"
-        "yocraft/qrcode"
+        "mhdomer/kumacat"
+        "nightwatch75/file-search"
+        "nightwatch75/todo"
         "nilsonlinux/speedtest-meter"
-        "aristides/udiskie"
+        "noctalia/bongocat"
+        "noctalia/kaomoji"
+        "noctalia/notes"
+        "noctalia/translator"
         "notfinaldev/web-search"
+        "thepunkoff/pomodoro"
+        "whyoolw/sharednd"
+        "yocraft/qrcode"
         "zyrex/run-path"
       ];
 
@@ -58,6 +60,11 @@ in {
       "aristides/udiskie" = {
         manager_open_near_click = true;
         manager_placement = "attached";
+      };
+      "mhdomer/kumacat" = {
+        cat_color = "on_surface_variant";
+        cat_color_mode = "custom";
+        show_metric_percent = true;
       };
       "nightwatch75/file-search" = {
         exclude_dirs = "node_modules, target";

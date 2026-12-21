@@ -1,8 +1,10 @@
 {
   den.aspects.xkb = {
-    os = {config, ...}: {
+    nixos = {
       console.useXkbConfig = true;
+    };
 
+    os = {config, ...}: {
       services.xserver.xkb = {
         layout = "us";
         options = "compose:ralt";

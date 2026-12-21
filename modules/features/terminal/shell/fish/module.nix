@@ -1,13 +1,17 @@
-{
+{inputs, ...}: {
   den.aspects.fish = {
-    os = {pkgs, ...}: {
+    systemManager = {
+      imports = ["${inputs.system-manager.inputs.nixpkgs}/nixos/modules/programs/less.nix"];
+    };
+
+    os = {
+      programs.less.enable = true;
+    };
+
+    nixos = {pkgs, ...}: {
       environment.pathsToLink = ["/share/fish"];
 
-      programs = {
-        less.enable = true;
-
-        fish.enable = true;
-      };
+      programs.fish.enable = true;
 
       users.defaultUserShell = pkgs.fish;
     };

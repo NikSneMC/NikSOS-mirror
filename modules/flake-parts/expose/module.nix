@@ -3,8 +3,8 @@
   lib,
   ...
 }: let
-  inherit (builtins) baseNameOf attrNames length elemAt;
-  inherit (lib) concatMap filterAttrs groupBy hasSuffix mapAttrs removeSuffix;
+  inherit (builtins) filter baseNameOf attrNames length elemAt;
+  inherit (lib) concatMap hasSuffix groupBy filterAttrs mapAttrs removeSuffix;
   inherit (lib.filesystem) listFilesRecursive;
 
   roots = [../../features ../../roles];
@@ -12,7 +12,7 @@
   moduleFiles =
     roots
     |> concatMap listFilesRecursive
-    |> lib.filter (file: hasSuffix "/module.nix" (toString file));
+    |> filter (file: hasSuffix "/module.nix" (toString file));
 
   nameOf = file: baseNameOf (removeSuffix "/module.nix" (toString file));
 

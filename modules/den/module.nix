@@ -1,6 +1,5 @@
 {
   den,
-  inputs,
   lib,
   ...
 }: let
@@ -14,19 +13,19 @@ in {
       providerOrder,
       ...
     }:
-      providerOrder |> map (name: providers.${name});
+      providerOrder
+      |> map (name: providers.${name});
   };
 
   den.hosts =
     import ./hosts.nix
     |> mapAttrs (
-      _: hosts:
-        hosts
-        |> mapAttrs (
+      _:
+        mapAttrs (
           _: host:
             host
             // optionalAttrs ((host.class or "") == "systemManager") {
-              home-manager.module = inputs.home-manager.nixosModules.home-manager;
+              home-manager.module = den.lib.niksos.systemManagerHomeModule;
             }
         )
     );

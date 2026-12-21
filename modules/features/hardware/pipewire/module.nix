@@ -1,5 +1,12 @@
-{
+{inputs, ...}: {
   den.aspects.pipewire = {
+    systemManager = {
+      imports = with inputs.system-manager.inputs; [
+        "${nixpkgs}/nixos/modules/services/desktops/pipewire/pipewire.nix"
+        "${nixpkgs}/nixos/modules/services/desktops/pipewire/wireplumber.nix"
+      ];
+    };
+
     os = {
       lib,
       pkgs,

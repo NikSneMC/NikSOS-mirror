@@ -7,7 +7,7 @@
   };
 
   den.aspects.secrets = {
-    os = {
+    nixos = {
       imports = [inputs.agenix.nixosModules.age];
 
       age.identityPaths = ["/etc/ssh/ssh_host_ed25519_key"];
