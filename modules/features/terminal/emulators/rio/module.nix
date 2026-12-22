@@ -3,20 +3,19 @@
   inputs,
   ...
 }: {
-  flake-file.inputs = {
-    rio = {
-      # url = "github:raphamorim/rio"; # FIXME: https://github.com/raphamorim/rio/pull/2091
-      url = "github:orafaelfragoso/rio/nix-oniguruma";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        rust-overlay = {
-          follows = "rust-overlay";
-          inputs.nixpkgs.follows = "rio/nixpkgs";
-        };
-        systems.follows = "systems";
-      };
-    };
-  };
+  # flake-file.inputs = {
+  #   rio = {
+  #     url = "github:raphamorim/rio"; # FIXME: https://github.com/raphamorim/rio/pull/2091
+  #     inputs = {
+  #       flake-parts.follows = "flake-parts";
+  #       rust-overlay = {
+  #         follows = "rust-overlay";
+  #         inputs.nixpkgs.follows = "rio/nixpkgs";
+  #       };
+  #       systems.follows = "systems";
+  #     };
+  #   };
+  # };
 
   den.aspects = {
     rio-terminfo = {
@@ -32,7 +31,7 @@
 
       homeManager = {
         config,
-        inputs',
+        # inputs',
         lib,
         ...
       }: let
@@ -49,9 +48,9 @@
         programs.rio = {
           enable = true;
 
-          package = inputs'.rio.packages.default.overrideAttrs {
-            doCheck = false;
-          };
+          # package = inputs'.rio.packages.default.overrideAttrs {
+          #   doCheck = false;
+          # };
 
           settings = {
             colors = with config.theme.colors; {

@@ -69,7 +69,7 @@
       luciole.fileChooser.asPrimary
       upower
       wayland-session
-      wezterm.asPrimary
+      rio.asPrimary
       wireshark
       xdg
       xkb

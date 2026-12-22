@@ -139,17 +139,6 @@
       url = "github:noctalia-dev/official-plugins";
       flake = false;
     };
-    rio = {
-      url = "github:orafaelfragoso/rio/nix-oniguruma";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        rust-overlay = {
-          follows = "rust-overlay";
-          inputs.nixpkgs.follows = "rio/nixpkgs";
-        };
-        systems.follows = "systems";
-      };
-    };
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "";

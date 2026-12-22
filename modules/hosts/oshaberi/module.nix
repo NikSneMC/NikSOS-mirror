@@ -44,7 +44,7 @@
       nix-prefetch-github
       terminal-core
       xdg-user-dirs
-      wezterm.asPrimary
+      rio.asPrimary
       helix.asPrimary
       ffmpeg
       fastfetch
