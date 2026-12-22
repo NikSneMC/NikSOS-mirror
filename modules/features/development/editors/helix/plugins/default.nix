@@ -1,13 +1,5 @@
-{
-  imports = [
-    ./emotional.nix
-    ./lsp-picker.nix
-    ./moka.nix
-    ./oil.nix
-    ./scopeline.nix
-    ./splash-hx.nix
-    ./wakatime.nix
-  ];
+{import-tree}: {
+  imports = (import-tree.matchNot ".*/(default|cord)\\.nix").leaves ./.;
 
   programs.nhx = {
     steel = {

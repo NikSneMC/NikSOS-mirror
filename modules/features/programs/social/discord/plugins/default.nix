@@ -1,52 +1,7 @@
-{
-  imports = [
-    ./extra
-
-    ./accountPanelServerProfile.nix
-    ./advancedPermissions.nix
-    ./betterActivities.nix
-    ./betterCommands.nix
-    ./betterForwards.nix
-    ./betterRoleContext.nix
-    ./betterSessions.nix
-    ./channelTabs.nix
-    ./customTimestamps.nix
-    ./dragify.nix
-    ./equibopStreamFixes.nix
-    ./experiments.nix
-    ./exportMessages.nix
-    ./fakeNitro.nix
-    ./findReply.nix
-    ./friendshipRanks.nix
-    ./gifCollections.nix
-    ./gitHubRepos.nix
-    ./googleThat.nix
-    ./inviteDefaults.nix
-    ./keyboardNavigation.nix
-    ./messageBurst.nix
-    ./messageLatency.nix
-    ./moreQuickReactions.nix
-    ./musicControls.nix
-    ./newGuildSettings.nix
-    ./pictureInPicture.nix
-    ./quoter.nix
-    ./relationshipNotifier.nix
-    ./replaceGoogleSearch.nix
-    ./scheduledMessages.nix
-    ./settings.nix
-    ./shikiCodeblocks.nix
-    ./silentMessageToggle.nix
-    ./songLink.nix
-    ./splitLargeMessages.nix
-    ./spotifyCrack.nix
-    ./timezones.nix
-    ./typingIndicator.nix
-    ./universalMention.nix
-    ./unlimitedAccounts.nix
-    ./viewRaw.nix
-    ./voiceRejoin.nix
-    ./volumeBooster.nix
-  ];
+{import-tree}: {
+  imports =
+    [./extra]
+    ++ ((import-tree.matchNot ".*/(default|vencord|sortFriendRequests)\\.nix").leaves ./.);
 
   programs.nixcord.config.plugins = {
     anonymiseFileNames.enable = true;

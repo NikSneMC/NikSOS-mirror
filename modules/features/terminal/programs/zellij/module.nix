@@ -1,4 +1,8 @@
-{den, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   den.aspects = {
     zellij-web = {
       includes = with den.aspects; [
@@ -32,7 +36,7 @@
     zellij = {
       homeManager = args: let
         inherit (builtins) concatStringsSep toJSON;
-        plugins = import ./plugins args;
+        plugins = import ./plugins {inherit (inputs) import-tree;} args;
       in {
         imports = [./layouts];
 

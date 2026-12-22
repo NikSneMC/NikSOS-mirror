@@ -1,4 +1,4 @@
-{lib, ...} @ args: let
+{import-tree}: {lib, ...} @ args: let
   inherit (builtins) concatStringsSep fetchurl filter;
   inherit (lib) fakeHash;
 
@@ -29,11 +29,7 @@
   joinLines = concatStringsSep "\n";
 
   plugins =
-    [
-      ./zellij-forgot.nix
-      ./zjstatus.nix
-      ./zsm.nix
-    ]
+    (import-tree.matchNot ".*/default\\.nix").leaves ./.
     |> map (
       file:
         import file args

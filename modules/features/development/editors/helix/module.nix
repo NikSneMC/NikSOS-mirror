@@ -23,8 +23,8 @@
       imports = [
         inputs.nhx.homeManagerModules.nhx
         inputs.cord-hx.homeManagerModules.default
-        ./languages
-        ./plugins
+        (inputs.import-tree ./languages/base)
+        (import ./plugins {inherit (inputs) import-tree;})
         ./keys.nix
         ./options.nix
       ];
@@ -68,7 +68,7 @@
     };
 
     provides = {
-      languages.homeManager.imports = [./languages/extra.nix];
+      languages.homeManager.imports = [(inputs.import-tree ./languages/extra)];
       discord-rpc.homeManager.imports = [./plugins/cord.nix];
     };
   };

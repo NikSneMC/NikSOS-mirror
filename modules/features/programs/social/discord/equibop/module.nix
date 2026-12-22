@@ -1,4 +1,8 @@
-{den, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   den.aspects.equibop = den.lib.niksos.discordClient.provider "equibop" {
     homeManager = {
       config,
@@ -8,7 +12,7 @@
       inherit (lib) mkDefault;
       inherit (config.theme) colors;
     in {
-      imports = [../plugins];
+      imports = [(import ../plugins {inherit (inputs) import-tree;})];
 
       niksos.discordClient.providers.equibop = {
         launchCommand = ["equibop"];
