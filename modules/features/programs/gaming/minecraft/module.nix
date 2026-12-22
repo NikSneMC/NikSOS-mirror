@@ -48,11 +48,21 @@
               graalvmPackages.graalvm-oracle_25
             ];
           };
-      in
-        map mkLauncher [
-          pkgs.prismlauncher
-          inputs'.freesmlauncher.packages.default
-        ];
+        freesmLauncher = mkLauncher inputs'.freesmlauncher.packages.default;
+      in [
+        (mkLauncher pkgs.prismlauncher)
+        (pkgs.symlinkJoin {
+          name = "freesmlauncher-${freesmLauncher.version}";
+          paths = [freesmLauncher];
+          nativeBuildInputs = [pkgs.makeWrapper];
+          postBuild = ''
+            rm "$out/bin/freesmlauncher"
+            makeWrapper ${freesmLauncher}/bin/freesmlauncher "$out/bin/freesmlauncher" \
+              --set QT_STYLE_OVERRIDE Fusion
+          '';
+          inherit (freesmLauncher) meta;
+        })
+      ];
     };
   };
 }

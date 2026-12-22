@@ -207,11 +207,11 @@
         "nixpkgs-darwin": []
       },
       "locked": {
-        "lastModified": 1797744588,
-        "narHash": "sha256-C/Pf5+EwrQnEsko2I6YWE56ImFYTj7n1f8fFXtrE5tQ=",
+        "lastModified": 1797843395,
+        "narHash": "sha256-KZA4POchbRW07DDk/JGiHyz5QozxqMdGyulfrALTwFk=",
         "owner": "ndfined-crp",
         "repo": "freesmlauncher-nix",
-        "rev": "4c16c0aaaff6c2477dd598202009541ea9d6bce1",
+        "rev": "d798addcf6d0c821d4292428f42b2d18a86b9597",
         "type": "github"
       },
       "original": {
