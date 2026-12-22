@@ -70,8 +70,6 @@
           "randomize_kstack_offset=on"
           "vsyscall=none"
           "debugfs=off"
-          "module.sig_enforce=1"
-          "lockdown=confidentiality"
         ];
 
         blacklistedKernelModules = [

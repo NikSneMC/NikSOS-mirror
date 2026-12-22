@@ -1,5 +1,7 @@
 {den, ...}: {
   den.aspects.gateway = {
-    includes = [den.aspects.fail2ban];
+    includes = with den.aspects; [
+      fail2ban
+    ];
   };
 }

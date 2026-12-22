@@ -19,7 +19,7 @@ in {
       ++ [
         ({user, ...}: {
           os.users.users.${user.userName}.initialHashedPassword =
-            mkForce "$y$j9T$e8bsh.I1FTPxmNYEkaKX40$NOuq1SBtz3ypBTjF4vSFIF4hFzXzBOgUsmGS1whMCX2";
+            mkForce "$y$j9T$LJAsKCn5LTE4J7mu8opMl.$FHuKUWnTcya6h0eVqREcST0FSwwHFJtlG82WOL2Y0f3";
         })
       ];
 

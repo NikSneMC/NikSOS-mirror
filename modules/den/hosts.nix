@@ -1,5 +1,14 @@
 {
   x86_64-linux = {
+    kounai = {
+      role = "gateway";
+      users.niksne = {};
+    };
+    kougai = {
+      role = "gateway";
+      users.niksne = {};
+    };
+
     kaseijin.class = "systemManager";
 
     mukuchi.role = "live-iso";
