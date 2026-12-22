@@ -1,7 +1,11 @@
-{
+{den, ...}: let
+  names = ["cloudflare-dns"];
+in {
+  niksos.agenixRules = den.lib.niksos.mkAgenixRules names (with den.hosts.x86_64-linux; [nakama]);
+
   den.aspects.acme = {
-    os = {config, ...}: {
-      age.secrets.cloudflare-dns.file = ../../../../secrets/cloudflare-dns.age;
+    nixos = {config, ...}: {
+      niksos.requiredAgenixSecrets = names;
 
       security.acme = {
         acceptTerms = true;

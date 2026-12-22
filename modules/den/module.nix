@@ -1,5 +1,6 @@
 {
   den,
+  config,
   lib,
   ...
 }: let
@@ -18,7 +19,13 @@ in {
   };
 
   den.hosts =
-    import ./hosts.nix
+    (let
+      inventory = import ./hosts.nix;
+    in
+      inventory
+      // {
+        x86_64-linux = removeAttrs inventory.x86_64-linux (lib.optional (!config.niksos.kaseijin.example) "kaseijin");
+      })
     |> mapAttrs (
       _:
         mapAttrs (

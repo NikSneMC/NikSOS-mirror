@@ -10,6 +10,7 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agenix-template.url = "github:jhillyerd/agenix-template";
     catppuccin.url = "github:catppuccin/nix";
     cord-hx = {
       url = "github:NikSneMC/cord.hx";

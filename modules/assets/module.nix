@@ -1,6 +1,6 @@
-{inputs, ...}: {
+{
   _module.args.assets = builtins.path {
-    path = inputs.self + "/assets";
+    path = ../../assets;
     name = "niksos-assets";
   };
 }

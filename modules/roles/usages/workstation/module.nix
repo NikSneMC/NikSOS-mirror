@@ -2,24 +2,17 @@
   den.aspects.workstation = {
     includes = with den.aspects; [
       accounts
-      amnezia.scratchpad
-      amberol.asPrimary
-      blockbench
       # bottles
       catppuccin-tools
-      celluloid.asPrimary
       dbus
       dconf
       ddcutil
       development
-      discord-phoenix.asSecondary
       docker
-      equibop.asPrimary
       fcitx5
       ffmpeg
       file-roller
       fonts
-      gaming
       gdk-pixbuf
       gcr
       gnome-settings-daemon
@@ -37,17 +30,13 @@
       locale
       location
       loupe.asPrimary
-      media
       mimeapps
       mission-center
-      mpv.asSecondary
-      mpv.audio.asSecondary
       numix-icon-theme
       networking
       nix-registry
       nix-ld
-      noctalia.plugins
-      noctalia.twoFactor
+      noctalia
       office
       pipewire
       pointer-cursor
@@ -56,11 +45,9 @@
       power-profiles
       printing
       psd
-      qbittorrent
       qt
       seahorse
       security
-      social
       t3code
       terminal
       terminal-core
@@ -78,8 +65,6 @@
       zen.asPrimary
       udiskie
 
-      ani-cli.noctalia-menu
-      helix.discord-rpc
       helix.languages
       theme.system
     ];

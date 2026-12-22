@@ -14,31 +14,6 @@ in {
           default = "workstation";
         };
 
-        addrs = {
-          lan = mkOption {
-            type = types.attrsOf types.str;
-            default = {};
-            example = {
-              ethernet0 = "192.168.1.10";
-              ethernet1 = "192.168.1.11";
-            };
-          };
-
-          public = mkOption {
-            type = types.attrsOf types.str;
-            default = {};
-            example = {
-              ipv4 = "203.0.113.7";
-              ipv6 = "2001:db8::7";
-            };
-          };
-
-          vpn = mkOption {
-            type = types.nullOr types.str;
-            default = null;
-          };
-        };
-
         hostKey = mkOption {
           type = types.nullOr types.str;
           default = null;

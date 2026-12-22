@@ -6,6 +6,10 @@
   den.aspects.konran = {
     includes = with den.aspects; [
       workstation
+      entertainment
+      amnezia.scratchpad
+      noctalia.plugins
+      noctalia.twoFactor
       stationary
       amd
       razer

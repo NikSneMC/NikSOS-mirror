@@ -12,13 +12,6 @@
       ];
 
       role = "workstation";
-      addrs = {
-        lan = {
-          ethernet = "192.168.1.20";
-          wifi = "192.168.1.21";
-        };
-        vpn = "10.9.9.3";
-      };
       hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxsrqXzsiLa0mlMD1t0YggugeSKBh3FrU7D1+31na1H root@nakama";
     };
 
@@ -28,13 +21,6 @@
       ];
 
       role = "workstation";
-      addrs = {
-        lan = {
-          ethernet0 = "192.168.1.10";
-          ethernet1 = "192.168.1.11";
-        };
-        vpn = "10.9.9.2";
-      };
       hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEILLXHAl97POqvAb0LE6ZVH39lALHVcTdk+MB3BYNde root@konran";
 
       builder = {
