@@ -11,7 +11,7 @@ in {
       ];
 
       binds = {
-        "Mod+Shift+V" = {
+        "Mod+C" = {
           description = "Launch vibecode app";
           command = argv "t3code";
         };

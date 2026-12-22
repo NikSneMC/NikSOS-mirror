@@ -55,18 +55,6 @@
     description = "Take a screenshot (all screens)";
     command = argv "noctalia" "msg" "screenshot-fullscreen" "all";
   };
-  "Mod+Ctrl+B" = {
-    description = "Toggle bluetooth";
-    command = argv "noctalia" "msg" "bluetooth-toggle";
-  };
-  "Mod+Ctrl+N" = {
-    description = "Toggle night mode";
-    command = argv "noctalia" "msg" "nightlight-force-toggle";
-  };
-  "Mod+Ctrl+W" = {
-    description = "Toggle wi-fi";
-    command = argv "noctalia" "msg" "wifi-toggle";
-  };
   "XF86MonBrightnessUp" = {
     description = "Increase brightness";
     command = argv "noctalia" "msg" "brightness-up";
