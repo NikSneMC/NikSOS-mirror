@@ -3,12 +3,18 @@
     includes = with den.aspects; [
       caches
       comma
-      nix-ld
-      documentation
       nh
-      nix-overlays
       nix-settings
       nixpkgs-config
     ];
+
+    provides.full = {
+      includes = with den.aspects; [
+        nix
+        documentation
+        iets
+        nix-ld
+      ];
+    };
   };
 }

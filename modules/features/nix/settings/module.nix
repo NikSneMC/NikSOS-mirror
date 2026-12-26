@@ -16,7 +16,7 @@
       programs.git.enable = true;
 
       nix = {
-        package = pkgs.lixPackageSets.stable.lix;
+        package = mkDefault pkgs.nixVersions.latest;
 
         daemonCPUSchedPolicy = "idle";
         daemonIOSchedClass = "idle";
@@ -37,7 +37,7 @@
           experimental-features = [
             "nix-command"
             "flakes"
-            "pipe-operator"
+            "pipe-operators"
             "cgroups"
             "auto-allocate-uids"
           ];
@@ -62,8 +62,6 @@
 
           connect-timeout = 5;
           stalled-download-timeout = 20;
-
-          log-lines = 30;
 
           pure-eval = false;
 

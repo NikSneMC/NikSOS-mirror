@@ -34,8 +34,7 @@
       mission-center
       numix-icon-theme
       networking
-      nix-registry
-      nix-ld
+      nix.full
       noctalia
       office
       pipewire

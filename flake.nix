@@ -80,6 +80,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    iets.url = "github:NikSneMC/iets/usable";
     import-tree.url = "github:vic/import-tree";
     luciole.url = "github:noctalia-dev/luciole";
     master.url = "github:NixOS/nixpkgs/master";
