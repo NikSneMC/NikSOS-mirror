@@ -1,33 +1,17 @@
-{
-  den,
-  inputs,
-  ...
-}: {
-  # flake-file.inputs = {
-  #   rio = {
-  #     url = "github:raphamorim/rio"; # FIXME: https://github.com/raphamorim/rio/pull/2091
-  #     inputs = {
-  #       flake-parts.follows = "flake-parts";
-  #       rust-overlay = {
-  #         follows = "rust-overlay";
-  #         inputs.nixpkgs.follows = "rio/nixpkgs";
-  #       };
-  #       systems.follows = "systems";
-  #     };
-  #   };
-  # };
-
+{den, ...}: {
   den.aspects = {
-    rio-terminfo = {
-      os = {pkgs, ...}: {
-        environment.systemPackages = [
-          (pkgs.callPackage (import ./terminfo.nix {inherit inputs;}) {})
-        ];
-      };
-    };
-
     rio = den.lib.niksos.terminalEmulator.provider "rio" {
       includes = [den.aspects.editor];
+
+      provides = {
+        terminfo = {
+          os = {pkgs, ...}: {
+            environment.systemPackages = [
+              pkgs.rio.terminfo
+            ];
+          };
+        };
+      };
 
       homeManager = {
         config,
