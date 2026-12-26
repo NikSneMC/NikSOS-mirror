@@ -9,7 +9,7 @@
 
       programs.nixcord.discord.phoenix = {
         enable = true;
-        sunbird.enable = false;
+        clientMod = "equicord";
       };
     };
   };
