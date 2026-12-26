@@ -4,7 +4,7 @@ in {
   niksos.agenixRules = den.lib.niksos.mkAgenixRules names (with den.hosts.x86_64-linux; [nakama]);
 
   den.aspects.cli-proxy-api = {
-    nixos = {config, ...}: {
+    os = {config, ...}: {
       niksos.requiredAgenixSecrets = names;
 
       services.cliproxyapi = {

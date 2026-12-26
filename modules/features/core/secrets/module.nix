@@ -12,10 +12,14 @@ in {
       genAttrs names (name: {
         file = "secrets/${name}.age";
         hosts = map (host: host.name) hosts;
-        publicKeys = unique (concatMap (host:
-          optional (host.hostKey != null) host.hostKey
-          ++ concatMap (user: user.sshKeys) (attrValues host.users))
-        hosts);
+        publicKeys =
+          hosts
+          |> concatMap (
+            host:
+              (optional (host.hostKey != null) host.hostKey)
+              ++ (concatMap (user: user.sshKeys) (attrValues host.users))
+          )
+          |> unique;
       });
   };
   flake-file.inputs = {
@@ -27,7 +31,7 @@ in {
   };
 
   den.aspects.secrets = {
-    nixos = {
+    os = {
       config,
       pkgs,
       ...

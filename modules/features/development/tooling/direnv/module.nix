@@ -1,11 +1,11 @@
 {
   den.aspects.direnv = {
-    homeManager = {
+    os = {
       programs.direnv = {
         enable = true;
         silent = true;
         nix-direnv.enable = true;
-        config.global.load_dotenv = true;
+        settings.global.load_dotenv = true;
       };
     };
   };
