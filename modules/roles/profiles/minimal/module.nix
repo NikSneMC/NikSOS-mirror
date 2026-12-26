@@ -1,7 +1,7 @@
 {den, ...}: {
   den.aspects.minimal = {
     includes = with den.aspects; [
-      starship
+      base
     ];
 
     os = {modulesPath, ...}: {
