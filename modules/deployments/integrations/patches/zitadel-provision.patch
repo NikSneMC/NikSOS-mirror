@@ -1,0 +1,56 @@
+--- a/management/server/idp/zitadel.go
++++ b/management/server/idp/zitadel.go
+@@ -72,10 +72,11 @@
+ // zitadelProfile represents an zitadel user profile response.
+ type zitadelProfile struct {
+-	ID                 string       `json:"id"`
+-	State              string       `json:"state"`
+-	UserName           string       `json:"userName"`
+-	PreferredLoginName string       `json:"preferredLoginName"`
+-	LoginNames         []string     `json:"loginNames"`
+-	Human              *zitadelUser `json:"human"`
++	Details            zitadelUserDetails `json:"details"`
++	ID                 string             `json:"id"`
++	State              string             `json:"state"`
++	UserName           string             `json:"userName"`
++	PreferredLoginName string             `json:"preferredLoginName"`
++	LoginNames         []string           `json:"loginNames"`
++	Human              *zitadelUser       `json:"human"`
+ }
+ 
+@@ -408,4 +409,35 @@
+ }
+ 
++// ExternalHuman limits provisioning to humans in the account owner's organization.
++func (zm *ZitadelManager) ExternalHuman(ctx context.Context, owner, subject string) (*UserData, error) {
++	lookup := func(id string) (zitadelProfile, error) {
++		var response struct{ User zitadelProfile }
++		if id == "" || len(id) > 64 || strings.Trim(id, "0123456789") != "" {
++			return response.User, errors.New("invalid subject")
++		}
++		body, err := zm.get(ctx, "users/"+id, nil)
++		if err != nil {
++			return response.User, err
++		}
++		if err := zm.helper.Unmarshal(body, &response); err != nil {
++			return response.User, err
++		}
++		u := response.User
++		if u.ID != id || u.Human == nil || u.Details.ResourceOwner == "" {
++			return u, errors.New("invalid human identity")
++		}
++		return u, nil
++	}
++	anchor, err := lookup(owner)
++	if err != nil || anchor.State != "USER_STATE_ACTIVE" {
++		return nil, errors.New("invalid organization owner")
++	}
++	target, err := lookup(subject)
++	if err != nil || target.Details.ResourceOwner != anchor.Details.ResourceOwner || (target.State != "USER_STATE_ACTIVE" && target.State != "USER_STATE_INITIAL") {
++		return nil, errors.New("ineligible external identity")
++	}
++	return target.userData(), nil
++}
++
+ // GetUserDataByID requests user data from zitadel via ID.
+ func (zm *ZitadelManager) GetUserDataByID(ctx context.Context, userID string, appMetadata AppMetadata) (*UserData, error) {

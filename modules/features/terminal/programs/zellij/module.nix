@@ -1,38 +1,5 @@
-{
-  den,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   den.aspects = {
-    zellij-web = {
-      includes = with den.aspects; [
-        acme
-        nginx
-        zellij
-      ];
-
-      os = {config, ...}: {
-        networking.firewall.interfaces.amn0.allowedTCPPorts = [443];
-
-        services.nginx.virtualHosts."zellij.${config.networking.hostName}.niksne.ru" = {
-          forceSSL = true;
-          enableACME = true;
-
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:8082";
-            proxyWebsockets = true;
-          };
-        };
-      };
-
-      homeManager = {
-        programs.zellij.settings = {
-          web_server = true;
-          web_sharing = "on";
-        };
-      };
-    };
-
     zellij = {
       homeManager = args: let
         inherit (builtins) concatStringsSep toJSON;

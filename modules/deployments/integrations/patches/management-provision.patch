@@ -1,0 +1,163 @@
+--- a/management/server/http/handlers/users/users_handler.go
++++ b/management/server/http/handlers/users/users_handler.go
+@@ -2,4 +2,5 @@
+ 
+ import (
++	"context"
+ 	"encoding/json"
+ 	"net/http"
+@@ -28,4 +29,5 @@
+ 	router.HandleFunc("/users", userHandler.getAllUsers).Methods("GET", "OPTIONS")
+ 	router.HandleFunc("/users/current", userHandler.getCurrentUser).Methods("GET", "OPTIONS")
++	router.HandleFunc("/users/provision", userHandler.provisionUser).Methods("POST", "OPTIONS")
+ 	router.HandleFunc("/users/{userId}", userHandler.updateUser).Methods("PUT", "OPTIONS")
+ 	router.HandleFunc("/users/{userId}", userHandler.deleteUser).Methods("DELETE", "OPTIONS")
+@@ -43,4 +45,37 @@
+ 		accountManager: accountManager,
+ 	}
++}
++
++func (h *handler) provisionUser(w http.ResponseWriter, r *http.Request) {
++	ctx := r.Context()
++	auth, err := nbcontext.GetUserAuthFromContext(ctx)
++	if err != nil {
++		util.WriteError(ctx, err, w)
++		return
++	}
++	manager, ok := h.accountManager.(interface {
++		ProvisionUser(context.Context, string, string, string, types.UserRole, []string) (*types.UserInfo, error)
++	})
++	if !ok || r.Method != http.MethodPost {
++		util.WriteErrorResponse("unsupported operation", http.StatusMethodNotAllowed, w)
++		return
++	}
++	var req struct {
++		ExternalID string         `json:"external_id"`
++		Role       types.UserRole `json:"role"`
++		AutoGroups []string       `json:"auto_groups"`
++	}
++	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 65536))
++	dec.DisallowUnknownFields()
++	if err := dec.Decode(&req); err != nil {
++		util.WriteErrorResponse("invalid provision request", http.StatusBadRequest, w)
++		return
++	}
++	user, err := manager.ProvisionUser(ctx, auth.AccountId, auth.UserId, req.ExternalID, req.Role, req.AutoGroups)
++	if err != nil {
++		util.WriteError(ctx, err, w)
++		return
++	}
++	util.WriteJSONObject(r.Context(), w, toUserResponse(user, auth.UserId))
+ }
+ 
+--- a/management/server/store/sql_store_user.go
++++ b/management/server/store/sql_store_user.go
+@@ -39,4 +39,21 @@
+ 		log.WithContext(ctx).Errorf("failed to save users to store: %s", result.Error)
+ 		return status.Errorf(status.Internal, "failed to save users to store")
++	}
++	return nil
++}
++
++// InsertUser must not overwrite an existing membership, even during concurrent first login.
++func (s *SqlStore) InsertUser(ctx context.Context, user *types.User) error {
++	row := user.Copy()
++	row.Email, row.Name = user.Email, user.Name
++	if err := row.EncryptSensitiveData(s.fieldEncrypt); err != nil {
++		return status.Errorf(status.Internal, "failed to encrypt user")
++	}
++	result := s.db.WithContext(ctx).Clauses(clause.OnConflict{DoNothing: true}).Create(row)
++	if result.Error != nil {
++		return status.Errorf(status.Internal, "failed to insert user")
++	}
++	if result.RowsAffected != 1 {
++		return status.Errorf(status.AlreadyExists, "user already exists; import the existing membership")
+ 	}
+ 	return nil
+--- a/management/server/user.go
++++ b/management/server/user.go
+@@ -1034,4 +1034,84 @@
+ }
+ 
++// ProvisionUser creates a membership without inviting or modifying the external identity.
++func (am *DefaultAccountManager) ProvisionUser(ctx context.Context, accountID, actorID, subject string, role types.UserRole, groups []string) (*types.UserInfo, error) {
++	allowed, ctx, err := am.permissionsManager.ValidateUserPermissions(ctx, accountID, actorID, modules.Users, operations.Create)
++	if err != nil {
++		return nil, status.NewPermissionValidationError(err)
++	}
++	effective, ok := nbcontext.RoleFromContext(ctx)
++	if !allowed || !ok || !am.singleAccountMode || (types.UserRole(effective) != types.UserRoleOwner && types.UserRole(effective) != types.UserRoleAdmin) {
++		return nil, status.NewPermissionDeniedError()
++	}
++	if subject == "" || (role != types.UserRoleUser && role != types.UserRoleAdmin) {
++		return nil, status.Errorf(status.InvalidArgument, "expected an external subject and user or admin role")
++	}
++	directory, ok := am.idpManager.(interface {
++		ExternalHuman(context.Context, string, string) (*idp.UserData, error)
++	})
++	if !ok {
++		return nil, status.NewPermissionDeniedError()
++	}
++	owner, err := am.Store.GetAccountOwner(ctx, store.LockingStrengthNone, accountID)
++	if err != nil {
++		return nil, err
++	}
++	if owner.IsServiceUser || owner.Id == subject {
++		return nil, status.NewPermissionDeniedError()
++	}
++	profile, err := directory.ExternalHuman(ctx, owner.Id, subject)
++	if err != nil || profile == nil || profile.ID != subject {
++		return nil, status.NewPermissionDeniedError()
++	}
++	user := types.NewRegularUser(subject, profile.Email, profile.Name)
++	user.AccountID, user.Role, user.AutoGroups = accountID, role, groups
++	err = am.Store.ExecuteInTransaction(ctx, func(tx store.Store) error {
++		current, err := tx.GetAccountOwner(ctx, store.LockingStrengthUpdate, accountID)
++		if err != nil {
++			return err
++		}
++		actor, err := tx.GetUserByUserID(ctx, store.LockingStrengthUpdate, actorID)
++		if err != nil {
++			return err
++		}
++		if current.Id != owner.Id || actor.AccountID != accountID || actor.IsBlocked() || !actor.HasAdminPower() {
++			return status.NewPermissionDeniedError()
++		}
++		available, err := tx.GetAccountGroups(ctx, store.LockingStrengthShare, accountID)
++		if err != nil {
++			return err
++		}
++		byID := make(map[string]*types.Group, len(available))
++		for _, g := range available {
++			byID[g.ID] = g
++		}
++		if err := validateUserUpdate(byID, actor, user, user); err != nil {
++			return err
++		}
++		settings, err := tx.GetAccountSettings(ctx, store.LockingStrengthShare, accountID)
++		if err != nil {
++			return err
++		}
++		if settings == nil {
++			return status.NewPermissionDeniedError()
++		}
++		if settings.Extra != nil && settings.Extra.UserApprovalRequired {
++			user.Blocked, user.PendingApproval = true, true
++		}
++		writer, ok := tx.(interface {
++			InsertUser(context.Context, *types.User) error
++		})
++		if !ok {
++			return status.Errorf(status.Internal, "store does not support insert-only provisioning")
++		}
++		return writer.InsertUser(ctx, user)
++	})
++	if err != nil {
++		return nil, err
++	}
++	am.StoreEvent(ctx, actorID, subject, accountID, activity.UserCreated, map[string]any{"role": role, "pending_approval": user.PendingApproval})
++	return user.ToUserInfo(profile)
++}
++
+ // GetOrCreateAccountByUser returns an existing account for a given user id or creates a new one if doesn't exist
+ func (am *DefaultAccountManager) GetOrCreateAccountByUser(ctx context.Context, userAuth auth.UserAuth) (*types.Account, error) {

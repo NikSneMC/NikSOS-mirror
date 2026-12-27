@@ -10,8 +10,10 @@
     };
 
     provides = {
-      no-wait-online.nixos = {
-        systemd.services.NetworkManager-wait-online.enable = false;
+      no-wait-online = {
+        nixos = {
+          systemd.services.NetworkManager-wait-online.enable = false;
+        };
       };
     };
   };

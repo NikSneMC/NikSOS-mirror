@@ -16,8 +16,6 @@
       programs.git.enable = true;
 
       nix = {
-        package = mkDefault pkgs.nixVersions.latest;
-
         daemonCPUSchedPolicy = "idle";
         daemonIOSchedClass = "idle";
         daemonIOSchedPriority = 7;

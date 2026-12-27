@@ -6,52 +6,63 @@
   ...
 }: let
   inherit (builtins) attrValues any elem;
-  inherit (lib) mkDefault optionalAttrs mapAttrsToList;
-
-  registry = import ../den/lib.nix;
+  inherit (lib) mkDefault optionalAttrs mapAttrsToList unique;
 in {
   den = {
-    schema.user.classes = mkDefault ["homeManager"];
+    migrations.user-host-content.acknowledged = true;
+
+    schema = {
+      host.includes = [(den.batteries.user-aspects {users = ["niksne"];})];
+
+      user.classes = mkDefault ["homeManager"];
+    };
 
     default = {
-      includes = [
-        den.batteries.define-user
-        den.batteries.inputs'
-        den.batteries.self'
+      includes = with den.batteries; [
+        define-user
+        inputs'
+        self'
 
-        den.batteries.hostname
+        hostname
 
         den.aspects.base
 
         ({user, ...}: {
-          os.users.users.${user.userName}.openssh.authorizedKeys.keys =
-            registry.keysOfUser user.name;
+          os = {
+            users.users.${user.userName}.openssh.authorizedKeys.keys =
+              user.sshKeys |> unique;
+          };
         })
 
         ({host, ...}:
           optionalAttrs (host.users
             |> attrValues
             |> any (u: elem "homeManager" u.classes)) {
-            os.home-manager = {
-              extraSpecialArgs = {inherit assets inputs;};
+            os = {
+              home-manager = {
+                extraSpecialArgs = {inherit assets inputs;};
 
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "backup";
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+              };
             };
           })
 
         ({host, ...}: {
-          os.nixpkgs.overlays =
-            {inherit (inputs) master unstable stable;}
-            |> mapAttrsToList (
-              name: input: _: _: {
-                ${name} = import input {
-                  inherit (host) system;
-                  config.allowUnfree = true;
-                };
-              }
-            );
+          os = {
+            nixpkgs.overlays =
+              {inherit (inputs) master unstable stable;}
+              |> mapAttrsToList (
+                name: input: _: _: {
+                  ${name} = import input {
+                    inherit (host) system;
+
+                    config.allowUnfree = true;
+                  };
+                }
+              );
+          };
         })
       ];
 

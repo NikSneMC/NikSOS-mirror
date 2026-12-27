@@ -1,13 +1,13 @@
 {den, ...}: {
   den.aspects = {
     rio = den.lib.niksos.terminalEmulator.provider "rio" {
-      includes = [den.aspects.editor];
+      includes = with den.aspects; [editor];
 
       provides = {
         terminfo = {
           os = {pkgs, ...}: {
-            environment.systemPackages = [
-              pkgs.rio.terminfo
+            environment.systemPackages = with pkgs; [
+              rio.terminfo
             ];
           };
         };
@@ -15,7 +15,6 @@
 
       homeManager = {
         config,
-        # inputs',
         lib,
         ...
       }: let
@@ -31,10 +30,6 @@
 
         programs.rio = {
           enable = true;
-
-          # package = inputs'.rio.packages.default.overrideAttrs {
-          #   doCheck = false;
-          # };
 
           settings = {
             colors = with config.theme.colors; {

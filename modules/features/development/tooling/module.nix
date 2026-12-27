@@ -4,6 +4,7 @@
       bun
       cargo
       cargo-binstall
+      dbdelve
       direnv
       gcc
       gnumake

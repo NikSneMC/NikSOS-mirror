@@ -1,4 +1,5 @@
 {
+  den,
   inputs,
   lib,
   ...
@@ -23,7 +24,22 @@ in
   if duplicates != {}
   then throw "flake-parts/expose: duplicate feature names, rename one of: ${toString (attrNames duplicates)}"
   else {
-    flake.flakeModules =
-      {default = (inputs.import-tree.match ".*/module\\.nix") ../../.;}
-      // (grouped |> mapAttrs (_: files: elemAt files 0));
+    flake = {
+      lib = {
+        inherit (den.lib.niksos) secretRef netbirdPeers zitadelBootstrap;
+
+        resolveGrants = import ../../den/authorization.nix {inherit lib;};
+        composeDeployments = import ../../deployments/compose.nix;
+        netbirdDeployment = import ../../deployments/netbird/deployment.nix {inherit lib;};
+        zitadelDeployment = import ../../deployments/zitadel/deployment.nix;
+        netbirdZitadelProfiles = import ../../deployments/integrations/netbird-zitadel.nix;
+        netbirdLocalAccess = import ../../features/networking/netbird/local-access.nix;
+        netbirdTopology = import ../../deployments/netbird/topology.nix;
+        networkInventory = import ../../features/networking/hosts-file/inventory.nix;
+      };
+
+      flakeModules =
+        {default = (inputs.import-tree.match ".*/module\\.nix").matchNot ".*/examples/.*" ../../.;}
+        // (grouped |> mapAttrs (_: files: elemAt files 0));
+    };
   }

@@ -37,7 +37,11 @@ in {
       imports = [inputs.home-manager.nixosModules.home-manager ./home-activation.nix];
     };
 
-    classes.systemManager.description = "System Manager configuration for a non-NixOS host";
+    classes = {
+      systemManager = {
+        description = "System Manager configuration for a non-NixOS host";
+      };
+    };
 
     policies.os-to-system-manager = {host, ...}:
       lib.optional ((host.class or "") == "systemManager") (
@@ -47,7 +51,8 @@ in {
           path = [];
         }
       );
-    default.includes = [den.policies.os-to-system-manager];
+
+    default.includes = with den.policies; [os-to-system-manager];
 
     schema = {
       host.includes = [homeEnv.battery];
@@ -55,7 +60,7 @@ in {
     };
 
     aspects.system-manager-base = {host, ...}: {
-      includes = [den.aspects.nix];
+      includes = with den.aspects; [nix];
 
       systemManager = {
         imports = [

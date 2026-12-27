@@ -1,8 +1,6 @@
-{den, ...}: let
+{...}: let
   names = ["cliproxyapi-api-key" "cliproxyapi-management-key"];
 in {
-  niksos.agenixRules = den.lib.niksos.mkAgenixRules names (with den.hosts.x86_64-linux; [nakama]);
-
   den.aspects.cli-proxy-api = {
     os = {config, ...}: {
       niksos.requiredAgenixSecrets = names;

@@ -4,7 +4,11 @@
   ...
 }: {
   den.aspects.kougai = {
-    includes = with den.aspects; [vps gateway];
+    includes = with den.aspects; [
+      vps
+      gateway
+      netbird-client
+    ];
 
     os = {
       imports = [
@@ -15,7 +19,7 @@
       boot.loader.grub.enable = true;
 
       networking.useDHCP = false;
-      system.stateVersion = "26.11";
+      system.stateVersion = "27.05";
     };
   };
 }

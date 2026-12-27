@@ -1,4 +1,3 @@
-.direnv
-.pre-commit-config.yaml
-/noctalia-full-config.toml
+/.direnv
+/.pre-commit-config.yaml
 /result

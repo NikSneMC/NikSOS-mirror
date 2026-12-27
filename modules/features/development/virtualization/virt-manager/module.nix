@@ -1,6 +1,10 @@
 {
   den.aspects.virt-manager = {
-    provides.to-users.user.extraGroups = ["libvirtd"];
+    provides.to-users = {
+      user = {
+        extraGroups = ["libvirtd"];
+      };
+    };
 
     os = {
       virtualisation.libvirtd.enable = true;

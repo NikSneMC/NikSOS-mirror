@@ -19,7 +19,22 @@ in {
           default = null;
         };
 
+        inventoryScope = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+        };
+
+        visibleInventoryScopes = mkOption {
+          type = types.listOf (types.nullOr types.str);
+          default = [];
+        };
+
         builder = {
+          clients = mkOption {
+            type = types.listOf types.nonEmptyStr;
+            default = [];
+            description = "Sibling hosts explicitly trusted to use the Nix daemon.";
+          };
           enable = mkOption {
             type = types.bool;
             default = false;

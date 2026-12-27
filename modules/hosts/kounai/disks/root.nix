@@ -5,15 +5,9 @@
     content = {
       type = "gpt";
       partitions = {
-        ESP = {
-          size = "512M";
-          type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot/efi";
-            mountOptions = ["umask=0077"];
-          };
+        bios = {
+          size = "1M";
+          type = "EF02";
         };
         root = {
           size = "100%";

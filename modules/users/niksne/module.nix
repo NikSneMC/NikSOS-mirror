@@ -18,8 +18,10 @@ in {
       ])
       ++ [
         ({user, ...}: {
-          os.users.users.${user.userName}.initialHashedPassword =
-            mkForce "$y$j9T$LJAsKCn5LTE4J7mu8opMl.$FHuKUWnTcya6h0eVqREcST0FSwwHFJtlG82WOL2Y0f3";
+          os = {
+            users.users.${user.userName}.initialHashedPassword =
+              mkForce "$y$j9T$LJAsKCn5LTE4J7mu8opMl.$FHuKUWnTcya6h0eVqREcST0FSwwHFJtlG82WOL2Y0f3";
+          };
         })
       ];
 

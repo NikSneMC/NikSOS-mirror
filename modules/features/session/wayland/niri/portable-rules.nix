@@ -45,15 +45,25 @@ in {
         // optionalAttrs rule.fullscreen {open-fullscreen = true;}
         // optionalAttrs rule.maximized {open-maximized = true;}
         // optionalAttrs rule.blur {background-effect.blur = true;}
-        // optionalAttrs rule.private {block-out-from = "screen-capture";})
+        // optionalAttrs rule.private {
+          block-out-from = {
+            target = "screen-capture";
+            kind = "hide";
+          };
+        })
       |> builtins.filter (rule: rule.matches != []));
 
     layer-rules = mkAfter (map (rule:
-      {
-        matches = map (namespace: {inherit namespace;}) rule.namespaces;
-      }
-      // optionalAttrs rule.backdrop {place-within-backdrop = true;}
-      // optionalAttrs rule.private {block-out-from = "screen-capture";})
-    layer);
+        {
+          matches = map (namespace: {inherit namespace;}) rule.namespaces;
+        }
+        // optionalAttrs rule.backdrop {place-within-backdrop = true;}
+        // optionalAttrs rule.private {
+          block-out-from = {
+            target = "screen-capture";
+            kind = "hide";
+          };
+        })
+      layer);
   };
 }

@@ -68,8 +68,17 @@
     };
 
     provides = {
-      languages.homeManager.imports = [(inputs.import-tree ./languages/extra)];
-      discord-rpc.homeManager.imports = [./plugins/cord.nix];
+      languages = {
+        homeManager = {
+          imports = [(inputs.import-tree ./languages/extra)];
+        };
+      };
+
+      discord-rpc = {
+        homeManager = {
+          imports = [./plugins/cord.nix];
+        };
+      };
     };
   };
 }

@@ -63,7 +63,9 @@ in {
         };
       };
 
-      xdgApps.capabilities.discordClient = ["x-scheme-handler/discord"];
+      xdgApps = {
+        capabilities.discordClient = ["x-scheme-handler/discord"];
+      };
 
       homeManager = {config, ...}: let
         inherit (config.theme) flavor accent;

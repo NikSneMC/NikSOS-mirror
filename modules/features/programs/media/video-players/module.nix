@@ -10,8 +10,11 @@
     ];
   };
 in {
-  den.lib.niksos.videoPlayer = capability;
-  den.aspects.video-player = {
-    inherit (capability) homeManager xdgApps;
+  den = {
+    lib.niksos.videoPlayer = capability;
+
+    aspects.video-player = {
+      inherit (capability) homeManager xdgApps;
+    };
   };
 }

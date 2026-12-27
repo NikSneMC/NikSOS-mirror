@@ -1,6 +1,6 @@
 {
   den.aspects.direnv = {
-    os = {
+    nixos = {
       programs.direnv = {
         enable = true;
         silent = true;

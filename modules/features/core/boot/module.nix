@@ -17,19 +17,21 @@ in {
   };
 
   den.aspects.boot = {
-    includes = [den.aspects.boot.cachyos];
+    includes = with den.aspects; [boot.cachyos];
 
-    provides.cachyos.os = {
-      lib,
-      pkgs,
-      ...
-    }: let
-      inherit (lib) mkDefault;
-    in {
-      nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
+    provides.cachyos = {
+      os = {
+        lib,
+        pkgs,
+        ...
+      }: let
+        inherit (lib) mkDefault;
+      in {
+        nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
 
-      niksos.caches."cache.lantian.pub/lantian" = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
-      boot.kernelPackages = mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
+        niksos.caches."cache.lantian.pub/lantian" = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
+        boot.kernelPackages = mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
+      };
     };
 
     os = {lib, ...}: let

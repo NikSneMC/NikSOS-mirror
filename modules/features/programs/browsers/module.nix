@@ -66,7 +66,9 @@ in {
         };
       };
 
-      xdgApps.capabilities.browser = mimeTypes;
+      xdgApps = {
+        capabilities.browser = mimeTypes;
+      };
 
       homeManager = {config, ...}: let
         inherit (config.niksos) browser;

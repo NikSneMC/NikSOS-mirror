@@ -4,7 +4,11 @@
   ...
 }: {
   den.aspects.kounai = {
-    includes = with den.aspects; [vps gateway];
+    includes = with den.aspects; [
+      vps
+      gateway
+      netbird-client
+    ];
 
     os = {
       imports = [
@@ -12,13 +16,17 @@
         ./disks/root.nix
       ];
 
-      boot.loader = {
-        systemd-boot.enable = true;
-        efi.efiSysMountPoint = "/boot/efi";
+      boot = {
+        initrd.availableKernelModules = ["virtio_pci" "virtio_blk"];
+        loader.grub.enable = true;
       };
 
-      networking.interfaces.enp3s0.useDHCP = true;
-      system.stateVersion = "26.11";
+      networking = {
+        usePredictableInterfaceNames = false;
+        useDHCP = false;
+      };
+
+      system.stateVersion = "27.05";
     };
   };
 }

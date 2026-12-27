@@ -52,7 +52,10 @@
             includes = [
               (attrByPath aspectPath (throw "Missing program aspect ${concatStringsSep "." aspectPath}") den.aspects)
             ];
-            homeManager.niksos.${name}.providers.${providerName}.priority = roleRanks.${role};
+
+            homeManager = {
+              niksos.${name}.providers.${providerName}.priority = roleRanks.${role};
+            };
           });
       }
     ];

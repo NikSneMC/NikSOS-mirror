@@ -10,6 +10,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agenix-rekey = {
+      url = "github:oddlama/agenix-rekey/11b98ab2da10216a9a374db1167d8a9b5b1fda31";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agenix-template.url = "github:jhillyerd/agenix-template";
     catppuccin.url = "github:catppuccin/nix";
     cord-hx = {
@@ -22,7 +26,8 @@
         systems.follows = "systems";
       };
     };
-    den.url = "github:denful/den/v0.18.0";
+    dbdelve.url = "github:ShayanAbbas1/dbdelve";
+    den.url = "github:denful/den/v0.21.0";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -176,6 +181,7 @@
         systems.follows = "systems";
       };
     };
+    tofunix.url = "gitlab:TECHNOFAB/tofunix?dir=lib";
     try-rs = {
       url = "github:tassiovirginio/try-rs";
       inputs = {

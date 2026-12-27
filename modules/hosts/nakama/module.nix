@@ -10,6 +10,7 @@ in {
   den.aspects.nakama = {
     includes = with den.aspects; [
       workstation
+      netbird-client.ui
       entertainment
       amnezia.scratchpad
       noctalia.plugins
@@ -26,8 +27,6 @@ in {
       cli-proxy-api
       virt-manager
       network-manager.no-wait-online
-      # zellij-web
-      # filebrowser
     ];
 
     os = {
@@ -40,6 +39,8 @@ in {
       };
       inherit (utils) escapeSystemdPath;
     in {
+      users.users.niksne.extraGroups = [config.services.netbird.clients.netbird.user.group];
+
       imports = [
         inputs.disko.nixosModules.disko
 

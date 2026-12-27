@@ -10,7 +10,11 @@ in {
       imports = ["${inputs.system-manager.inputs.nixpkgs}/nixos/modules/virtualisation/docker.nix"];
     };
 
-    provides.to-users.user.extraGroups = ["docker"];
+    provides.to-users = {
+      user = {
+        extraGroups = ["docker"];
+      };
+    };
 
     os = {
       virtualisation.docker = {

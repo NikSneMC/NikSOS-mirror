@@ -5,8 +5,11 @@
     mimeTypes = ["application/pdf"];
   };
 in {
-  den.lib.niksos.pdfViewer = capability;
-  den.aspects.pdf-viewer = {
-    inherit (capability) homeManager xdgApps;
+  den = {
+    lib.niksos.pdfViewer = capability;
+
+    aspects.pdf-viewer = {
+      inherit (capability) homeManager xdgApps;
+    };
   };
 }

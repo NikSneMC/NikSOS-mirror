@@ -22,7 +22,9 @@ in {
     };
 
     aspects.editor = {
-      xdgApps.capabilities.editor = ["text/plain"];
+      xdgApps = {
+        capabilities.editor = ["text/plain"];
+      };
 
       homeManager = {config, ...}: let
         inherit (config.niksos) editor;

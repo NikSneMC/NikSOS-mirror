@@ -1,6 +1,6 @@
 {den, ...}: {
   den.aspects.live-iso = {
-    includes = [den.aspects.amnezia];
+    includes = with den.aspects; [amnezia];
 
     os = {
       config,

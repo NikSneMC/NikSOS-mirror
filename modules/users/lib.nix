@@ -13,7 +13,9 @@
     )
     |> mapAttrs (
       name: _: {
-        homeManager.imports = [(dir + "/${name}/host.nix")];
+        homeManager = {
+          imports = [(dir + "/${name}/host.nix")];
+        };
       }
     );
 in {

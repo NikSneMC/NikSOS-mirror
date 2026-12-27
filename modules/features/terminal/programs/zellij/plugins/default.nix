@@ -66,12 +66,12 @@ in {
         permissions,
         ...
       }:
-      # kdl
-      ''
-        "${package}" {
-          ${joinLines permissions}
-        }
-      ''
+        # kdl
+        ''
+          "${package}" {
+            ${joinLines permissions}
+          }
+        ''
     )
     |> joinLines;
 }

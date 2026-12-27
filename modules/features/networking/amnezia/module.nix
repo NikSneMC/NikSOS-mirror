@@ -7,7 +7,7 @@
 in {
   den.aspects.amnezia = {
     provides.scratchpad = {
-      includes = [den.aspects.amnezia];
+      includes = with den.aspects; [amnezia];
 
       desktop = {
         window_rules = [
@@ -38,13 +38,21 @@ in {
       };
     };
 
-    os = {pkgs, ...}: {
-      # FIXME: https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/issues/138
-      # boot.extraModulePackages = with config.boot.kernelPackages; [
-      #   amneziawg
-      # ];
+    os = {
+      config,
+      lib,
+      options,
+      pkgs,
+      ...
+    }: let
+      inherit (lib) optionalAttrs;
+    in {
+      boot = optionalAttrs (options ? boot.extraModulePackages) {
+        # FIXME: https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/issues/138
+        extraModulePackages = with config.boot.kernelPackages; [amneziawg];
+      };
 
-      environment.systemPackages = [pkgs.amneziawg-tools];
+      environment.systemPackages = with pkgs; [amneziawg-tools];
 
       programs.amnezia-vpn.enable = true;
     };

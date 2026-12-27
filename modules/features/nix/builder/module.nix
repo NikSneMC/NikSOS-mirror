@@ -1,18 +1,16 @@
 {den, ...}: let
-  inherit (builtins) attrValues concatMap filter;
-
-  peersOf = self:
-    den.hosts
-    |> attrValues
-    |> concatMap attrValues
-    |> filter (h: h.name != self.name && h.hostKey != null);
+  inherit (builtins) elem filter map;
 in {
   den.aspects.builder = {host, ...}: {
     includes = with den.aspects; [
       openssh-hardened
     ];
 
-    os = {pkgs, ...}: let
+    os = {
+      pkgs,
+      sshHostIdentities,
+      ...
+    }: let
       inherit (builtins) concatStringsSep;
 
       sshOpts = concatStringsSep "," [
@@ -38,7 +36,8 @@ in {
           group = "builder";
           home = "/var/empty";
           openssh.authorizedKeys.keys =
-            peersOf host
+            sshHostIdentities
+            |> filter (h: h.scope == host.inventoryScope && elem h.name host.builder.clients)
             |> map (h: ''${sshOpts} ${h.hostKey}'');
         };
       };

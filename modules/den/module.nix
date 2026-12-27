@@ -1,39 +1,29 @@
 {
   den,
-  config,
   lib,
   ...
 }: let
-  inherit (builtins) mapAttrs;
-  inherit (lib) optionalAttrs;
+  inherit (builtins) map;
 in {
-  den.lib.niksos = {
-    mkProgramCapability = import ./program-capability.nix {inherit den lib;};
-    rankedProviders = {
-      providers,
-      providerOrder,
-      ...
-    }:
-      providerOrder
-      |> map (name: providers.${name});
-  };
+  imports = [
+    ./services.nix
+    ./oidc.nix
+    ./scopes.nix
+  ];
 
-  den.hosts =
-    (let
-      inventory = import ./hosts.nix;
-    in
-      inventory
-      // {
-        x86_64-linux = removeAttrs inventory.x86_64-linux (lib.optional (!config.niksos.kaseijin.example) "kaseijin");
-      })
-    |> mapAttrs (
-      _:
-        mapAttrs (
-          _: host:
-            host
-            // optionalAttrs ((host.class or "") == "systemManager") {
-              home-manager.module = den.lib.niksos.systemManagerHomeModule;
-            }
-        )
-    );
+  den = {
+    lib.niksos = {
+      mkCapability = import ./capability.nix {inherit lib;};
+      mkProgramCapability = import ./program-capability.nix {inherit den lib;};
+      rankedProviders = {
+        providers,
+        providerOrder,
+        ...
+      }:
+        providerOrder
+        |> map (name: providers.${name});
+    };
+
+    hosts = import ./hosts.nix;
+  };
 }

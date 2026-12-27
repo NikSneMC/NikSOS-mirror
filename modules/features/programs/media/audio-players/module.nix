@@ -10,8 +10,11 @@
     ];
   };
 in {
-  den.lib.niksos.audioPlayer = capability;
-  den.aspects.audio-player = {
-    inherit (capability) homeManager xdgApps;
+  den = {
+    lib.niksos.audioPlayer = capability;
+
+    aspects.audio-player = {
+      inherit (capability) homeManager xdgApps;
+    };
   };
 }

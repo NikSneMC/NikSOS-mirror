@@ -45,8 +45,12 @@ in {
         ];
       };
       twoFactor = {
-        includes = [den.aspects.noctalia];
-        homeManager.imports = [./launcher/2fa.nix];
+        includes = with den.aspects; [noctalia];
+
+        homeManager = {
+          imports = [./launcher/2fa.nix];
+        };
+
         desktop = {
           binds = {
             "Mod+Shift+A" = {

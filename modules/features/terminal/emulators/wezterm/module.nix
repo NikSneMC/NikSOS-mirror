@@ -8,13 +8,13 @@
       font = "JetBrainsMono Nerd Font Mono";
 
       mkTabColorFg = bg: fg:
-      # lua
-      ''
-        {
-          bg_color = "#${config.theme.colors.${bg}}",
-          fg_color = "#${config.theme.colors.${fg}}"
-        }
-      '';
+        # lua
+        ''
+          {
+            bg_color = "#${config.theme.colors.${bg}}",
+            fg_color = "#${config.theme.colors.${fg}}"
+          }
+        '';
       mkTabColor = bg: mkTabColorFg bg "text";
     in {
       niksos.terminalEmulator.providers.wezterm = {

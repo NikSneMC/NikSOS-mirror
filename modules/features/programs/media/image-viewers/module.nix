@@ -10,8 +10,11 @@
     ];
   };
 in {
-  den.lib.niksos.imageViewer = capability;
-  den.aspects.image-viewer = {
-    inherit (capability) homeManager xdgApps;
+  den = {
+    lib.niksos.imageViewer = capability;
+
+    aspects.image-viewer = {
+      inherit (capability) homeManager xdgApps;
+    };
   };
 }

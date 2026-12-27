@@ -1,0 +1,89 @@
+--- a/internal/provider/peer_resource.go
++++ b/internal/provider/peer_resource.go
+@@ -6,6 +6,7 @@
+ import (
+ 	"context"
+ 	"fmt"
++	"net/netip"
+ 	"strings"
+ 	"time"
+ 
+@@ -16,6 +17,7 @@
+ 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
+ 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+ 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
++	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+ 	"github.com/hashicorp/terraform-plugin-framework/types"
+ 
+ 	netbird "github.com/netbirdio/netbird/shared/management/client/rest"
+@@ -68,6 +70,33 @@
+ 	resp.TypeName = req.ProviderTypeName + "_peer"
+ }
+ 
++type peerIPv4Validator struct{}
++
++func (peerIPv4Validator) Description(context.Context) string {
++	return "Must be an IPv4 address."
++}
++
++func (v peerIPv4Validator) MarkdownDescription(ctx context.Context) string {
++	return v.Description(ctx)
++}
++
++func (peerIPv4Validator) ValidateString(_ context.Context, req validator.StringRequest, resp *validator.StringResponse) {
++	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
++		return
++	}
++	addr, err := netip.ParseAddr(req.ConfigValue.ValueString())
++	if err != nil || !addr.Is4() {
++		resp.Diagnostics.AddAttributeError(req.Path, "Invalid peer IPv4 address", "Set ip to a valid IPv4 address without a CIDR prefix.")
++	}
++}
++
++func peerIPUpdate(desired types.String, current string) *string {
++	if desired.IsNull() || desired.IsUnknown() || desired.ValueString() == current {
++		return nil
++	}
++	return desired.ValueStringPointer()
++}
++
+ func (r *Peer) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+ 	resp.Schema = schema.Schema{
+ 		Description:         "Manage NetBird Peers",
+@@ -86,8 +115,10 @@
+ 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+ 			},
+ 			"ip": schema.StringAttribute{
+-				MarkdownDescription: "Peer  IP",
++				MarkdownDescription: "Peer IPv4 address. If omitted, NetBird assigns the address.",
++				Optional:            true,
+ 				Computed:            true,
++				Validators:          []validator.String{peerIPv4Validator{}},
+ 			},
+ 			"connection_ip": schema.StringAttribute{
+ 				MarkdownDescription: "Peer Public IP",
+@@ -272,7 +303,8 @@
+ 		Name:                        peer.Name,
+ 		SshEnabled:                  peer.SshEnabled,
+ 	}
+-	updateRequired := false
++	updateRequest.Ip = peerIPUpdate(data.Ip, peer.Ip)
++	updateRequired := updateRequest.Ip != nil
+ 	if !data.ApprovalRequired.IsUnknown() && data.ApprovalRequired.ValueBool() != peer.ApprovalRequired {
+ 		updateRequest.ApprovalRequired = data.ApprovalRequired.ValueBoolPointer()
+ 		updateRequired = true
+@@ -359,7 +391,14 @@
+ 		return
+ 	}
+ 
++	var previousIP types.String
++	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("ip"), &previousIP)...)
++	if resp.Diagnostics.HasError() {
++		return
++	}
++
+ 	peer, err := r.client.Peers.Update(ctx, data.Id.ValueString(), api.PeerRequest{
++		Ip:                          peerIPUpdate(data.Ip, previousIP.ValueString()),
+ 		ApprovalRequired:            data.ApprovalRequired.ValueBoolPointer(),
+ 		InactivityExpirationEnabled: data.InactivityExpirationEnabled.ValueBool(),
+ 		LoginExpirationEnabled:      data.LoginExpirationEnabled.ValueBool(),

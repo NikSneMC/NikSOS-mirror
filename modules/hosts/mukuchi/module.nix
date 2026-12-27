@@ -1,3 +1,3 @@
 {den, ...}: {
-  den.aspects.mukuchi.includes = [den.aspects.live-iso];
+  den.aspects.mukuchi.includes = with den.aspects; [live-iso];
 }

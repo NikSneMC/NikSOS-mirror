@@ -9,7 +9,7 @@
   };
 
   den.aspects.iets = {
-    os = {pkgs, ...}: {
+    nixos = {pkgs, ...}: {
       niksos.caches."cache.numtide.com" = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
 
       imports = [inputs.iets.nixosModules.default];
@@ -22,7 +22,7 @@
 
     includes = [
       (den.lib.policy.when ({hasAspect, ...}: hasAspect den.aspects.direnv) {
-        os = {
+        nixos = {
           iets.direnv.enable = true;
         };
       })

@@ -25,9 +25,10 @@
       -- "$1/activate" --driver-version ${driverVersion}
   '';
 in {
-  systemd.services = mapAttrs' (_: {home, ...}:
-    nameValuePair "home-manager-${utils.escapeSystemdPath home.username}" {
-      serviceConfig.ExecStart = mkForce "${pkgs.bash}/bin/bash -l ${activate} ${home.activationPackage}";
-    })
-  cfg.users;
+  systemd.services =
+    mapAttrs' (_: {home, ...}:
+      nameValuePair "home-manager-${utils.escapeSystemdPath home.username}" {
+        serviceConfig.ExecStart = mkForce "${pkgs.bash}/bin/bash -l ${activate} ${home.activationPackage}";
+      })
+    cfg.users;
 }

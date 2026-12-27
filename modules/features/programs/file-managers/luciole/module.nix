@@ -18,14 +18,14 @@ in {
     ];
 
     provides.archive = den.lib.niksos.archiveHandler.providerAt ["luciole" "archive"] "luciole" {
-      includes = [den.aspects.luciole];
+      includes = with den.aspects; [luciole];
       homeManager = {
         niksos.archiveHandler.providers.luciole = metadata;
       };
     };
 
     provides.fileChooser = den.lib.niksos.fileChooserPortal.providerAt ["luciole" "fileChooser"] "luciole" {
-      includes = [den.aspects.luciole];
+      includes = with den.aspects; [luciole];
       homeManager = {inputs', ...}: {
         niksos.fileChooserPortal.providers.luciole = {
           portalId = "luciole";
